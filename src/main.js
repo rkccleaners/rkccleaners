@@ -69,21 +69,44 @@ contactForm?.addEventListener('submit', (event) => {
     'Your inquiry is ready. This prototype does not send messages.';
 });
 
+const loopVideos = document.querySelectorAll('main video[loop]');
+if (loopVideos.length) {
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const observer = new IntersectionObserver((entries) => {
+    if (reducedMotion.matches) return;
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      target.play().catch(() => {});
+    }
+  });
+
+  function updateVideoPlayback() {
+    for (const video of loopVideos) {
+      if (reducedMotion.matches) {
+        observer.unobserve(video);
+        if (video.currentSrc) video.load();
+      } else {
+        observer.observe(video);
+      }
+    }
+  }
+
+  updateVideoPlayback();
+  reducedMotion.addEventListener('change', updateVideoPlayback);
+}
+
 if (hero) {
-  initOpeningScreen(hero.querySelector('.eyebrow'));
+  initOpeningScreen(hero.querySelector('#hero-title'));
   const linenLayer = hero.querySelector('.hero-linen-layer');
-  const heroIntro = hero.querySelector('.hero-intro');
+  const videoPanel = hero.querySelector('.hero-video-panel');
   if (!CSS.supports('animation-timeline: scroll()')) {
     const desktopMotion = matchMedia(
       '(width > 760px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
     );
-    const layers = [linenLayer, heroIntro.querySelector('.hero-grid')].map(
-      (element) => ({
-        element,
-        rate: parseFloat(
-          getComputedStyle(element).getPropertyValue('--hero-parallax-rate'),
-        ),
-      }),
+    const grid = hero.querySelector('.hero-grid');
+    const gridRate = parseFloat(
+      getComputedStyle(grid).getPropertyValue('--hero-parallax-rate'),
     );
     let headerHeight = header.offsetHeight;
     let viewportHeight = window.innerHeight;
@@ -97,11 +120,8 @@ if (hero) {
         : 0;
       if (offset === previousOffset) return;
       previousOffset = offset;
-      for (const { element, rate } of layers) {
-        element.style.transform = offset
-          ? `translateY(${offset * rate}px)`
-          : '';
-      }
+      hero.style.setProperty('--hero-background-offset', `${offset}px`);
+      grid.style.transform = offset ? `translateY(${offset * gridRate}px)` : '';
     }
 
     function scheduleParallax() {
@@ -132,14 +152,14 @@ if (hero) {
     rows: 40,
     pixelRatioLimit: 1.5,
     canPush({ clientX, clientY }) {
-      const { top, bottom, height } = heroIntro.getBoundingClientRect();
-      if (clientY >= bottom) return true;
-      if (stackedHero.matches) return false;
+      const { top, bottom, height, left, width } =
+        videoPanel.getBoundingClientRect();
+      if (stackedHero.matches || clientY < top || clientY >= bottom)
+        return false;
 
-      const { left, width } = hero.getBoundingClientRect();
       const progress = (clientY - top) / height;
       const edge = glassTopEdge + (glassBottomEdge - glassTopEdge) * progress;
-      return clientX >= left + width * edge;
+      return clientX < left + width * edge;
     },
   });
 }
@@ -150,7 +170,7 @@ initLinenScene({
   region: footerPanel,
 });
 
-initBentoLights('.hero, .image-placeholder', '.hero-ribbon');
+initBentoLights('.image-placeholder');
 
 initScrollReveals();
 

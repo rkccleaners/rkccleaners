@@ -1,5 +1,3 @@
-import { startOpeningWipe } from './opening-wipe.js';
-
 function createRevealLetters(heading) {
   const letters = document.createElement('span');
   letters.setAttribute('aria-hidden', 'true');
@@ -28,7 +26,7 @@ function createRevealLetters(heading) {
   return letters;
 }
 
-export function initOpeningScreen(tagline) {
+export function initOpeningScreen(headline) {
   const root = document.documentElement;
   if (!root.classList.contains('has-opening-screen')) return;
 
@@ -48,15 +46,14 @@ export function initOpeningScreen(tagline) {
     return;
   }
 
-  line.textContent = tagline.textContent.trim();
-  const lettering = createRevealLetters(line);
-  line.replaceChildren(lettering);
+  line.replaceChildren(createRevealLetters(headline));
 
   function positionLine() {
     if (listeners.signal.aborted) return;
-    const { left, top, width } = tagline.getBoundingClientRect();
-    line.style.left = `${left}px`;
-    line.style.top = `${top}px`;
+    const { left, top, width } = headline.getBoundingClientRect();
+    const bounds = screen.getBoundingClientRect();
+    line.style.left = `${left - bounds.left}px`;
+    line.style.top = `${top - bounds.top}px`;
     line.style.width = `${width}px`;
   }
 
@@ -76,7 +73,6 @@ export function initOpeningScreen(tagline) {
   window.addEventListener('keydown', dismiss, options);
   window.addEventListener('wheel', dismiss, { ...options, passive: true });
   screen.addEventListener('pointerdown', dismiss, options);
-  startOpeningWipe(screen, listeners.signal);
 }
 
 export function initScrollReveals() {
@@ -110,8 +106,7 @@ export function initScrollReveals() {
   }
 
   const fadeTargets = [
-    '.header-inner',
-    'main :is(.eyebrow, .hero-copy h1, .hero-description, .hero-copy .contact-cta, .hero-ribbon li)',
+    'main :is(.eyebrow, .hero-copy h1, .hero-description, .hero-ribbon li)',
     'main :is(.service h3, .service p, .interior-copy p, .interior-copy .button, img, .image-placeholder)',
     'main :is(.testimonial-grid figure, .contact-grid > div p, .contact-details, .contact-grid form)',
     '.site-footer :is(.footer-columns > *, .footer-bottom)',
