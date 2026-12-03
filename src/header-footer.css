@@ -32,7 +32,8 @@ html {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: var(--color-page);
+  background: color-mix(in srgb, var(--color-page) 88%, transparent);
+  backdrop-filter: blur(10px);
   box-shadow: inset 0 -1px var(--color-line);
   transition:
     transform 260ms ease,
@@ -183,13 +184,13 @@ html {
   }
 
   .has-menu .header-menu {
+    position: relative;
+    z-index: 1;
     display: grid;
     width: 2.875rem;
     height: 2.875rem;
     place-items: center;
-    border: 1px solid var(--color-line);
     border-radius: var(--radius-button);
-    background: var(--color-page);
     color: var(--color-navy);
     cursor: pointer;
   }
@@ -231,35 +232,65 @@ html {
     transform: rotate(-45deg);
   }
 
+  .header-menu[aria-expanded='true'] {
+    color: white;
+  }
+
+  .header-inner:has(.header-menu[aria-expanded='true']) > .wordmark {
+    position: relative;
+    z-index: 1;
+    color: white;
+  }
+
   .has-menu .site-nav {
+    --menu-origin: calc(100% - max(1rem, 5vw) - 1.4375rem)
+      calc(var(--site-header-height) / 2);
     position: absolute;
-    inset: 100% 0 auto;
+    inset: 0 0 auto;
     display: flex;
     flex-flow: column nowrap;
     align-items: flex-start;
-    gap: 0;
+    gap: clamp(0.55rem, 1.5dvh, 0.9rem);
     overflow-y: auto;
-    max-height: calc(100dvh - var(--site-header-height));
-    padding: 0.5rem clamp(1rem, 5vw, 6rem) 1.5rem;
-    border-bottom: 1px solid var(--color-line);
-    background: var(--color-page);
-    clip-path: inset(0 0 100% 0);
+    overscroll-behavior: contain;
+    height: 100dvh;
+    padding: calc(var(--site-header-height) + 1rem) max(1rem, 5vw)
+      clamp(2rem, 10dvh, 6rem);
+    background: var(--color-navy);
+    color: white;
+    clip-path: circle(0 at var(--menu-origin));
     visibility: hidden;
+    pointer-events: none;
     transition:
-      clip-path 500ms ease,
+      clip-path 500ms ease-in-out,
       visibility 500ms;
   }
 
   .header-menu[aria-expanded='true'] + .site-nav {
-    clip-path: inset(0);
+    clip-path: circle(150% at var(--menu-origin));
     visibility: visible;
     pointer-events: auto;
   }
 
+  .has-menu .site-nav > * {
+    flex-shrink: 0;
+    opacity: 0;
+    transition: opacity 180ms ease-out;
+  }
+
+  .header-menu[aria-expanded='true'] + .site-nav > * {
+    opacity: 1;
+    transition-delay: 180ms;
+  }
+
+  .has-menu .site-nav :is(a:not(.chrome-contact), summary)::before {
+    background: rgb(255 255 255 / 12%);
+  }
+
   .has-menu .site-nav :is(a:not(.chrome-contact), summary) {
     width: 100%;
-    padding-block: 1rem;
-    border-bottom: 1px solid var(--color-line);
+    padding-block: 1.4rem;
+    border-bottom: 1px solid rgb(255 255 255 / 22%);
     font-size: clamp(0.875rem, 3vw, 1.25rem);
     white-space: normal;
   }
@@ -273,7 +304,9 @@ html {
   }
 
   .has-menu .site-nav .chrome-contact {
-    margin-top: 1.25rem;
+    margin-top: 0.65rem;
+    background: white;
+    color: var(--color-navy);
   }
 }
 
@@ -400,6 +433,7 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .site-header,
   .site-nav,
+  .has-menu .site-nav > *,
   .site-nav :is(a, summary)::before,
   .button.chrome-contact,
   .menu-icon::before,
