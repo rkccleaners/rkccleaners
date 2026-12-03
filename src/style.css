@@ -372,18 +372,8 @@ h3 {
 }
 
 @media (width > 760px) {
-  :is(.hero-grid, .service, .detail-grid):has(> .image-placeholder > video) {
+  :is(.hero-grid, .detail-grid):has(> .image-placeholder > video) {
     column-gap: clamp(1.5rem, 3vw, 3.5rem);
-  }
-}
-
-@media (width > 760px) {
-  .services-page .service:nth-child(odd) .service-image {
-    order: 1;
-  }
-
-  .services-page .service:nth-child(even) .service-image {
-    order: 0;
   }
 }
 
@@ -393,30 +383,99 @@ h3 {
 
 .service-list {
   display: grid;
-  gap: clamp(2rem, 5vw, 4rem);
-  margin-top: 2.75rem;
+  gap: clamp(2.5rem, 4vw, 4rem);
+  max-width: 100rem;
+  margin: 2.75rem auto 0;
 }
 
-.service,
+.service {
+  display: grid;
+  align-items: center;
+  scroll-margin-top: 1rem;
+}
+
+.service-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--color-linen-base);
+  clip-path: polygon(0 0, 91% 0, 100% 27%, 100% 100%, 9% 100%, 0 73%);
+}
+
+.service-media video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+  pointer-events: none;
+}
+
+.service-copy {
+  position: relative;
+  z-index: 1;
+  padding: clamp(1.5rem, 5vw, 5rem);
+  background: var(--color-service-panel);
+  color: var(--color-muted);
+}
+
+.service-copy p,
+.service-copy ul {
+  max-width: 52ch;
+  margin-top: 1.125rem;
+}
+
+.service-copy ul {
+  list-style: disc;
+  padding-inline-start: 1.25rem;
+}
+
+.service-copy li + li {
+  margin-top: 0.3rem;
+}
+
+@media (width > 760px) {
+  .service {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .service-media,
+  .service-copy {
+    grid-row: 1;
+  }
+
+  .service-media {
+    grid-column: 1 / 12;
+    min-height: 100%;
+    aspect-ratio: 2.15;
+  }
+
+  .service-copy {
+    grid-column: 7 / -1;
+    margin-block: clamp(2rem, 5vw, 5rem);
+    box-shadow: -8px 8px 0 rgb(255 255 255 / 38%);
+  }
+
+  .service:nth-child(even) .service-media {
+    grid-column: 2 / -1;
+  }
+
+  .service:nth-child(even) .service-copy {
+    grid-column: 1 / 7;
+    box-shadow: 8px 8px 0 rgb(255 255 255 / 38%);
+  }
+}
+
 .contact-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: center;
   gap: clamp(2rem, 6vw, 6rem);
 }
 
-.service:nth-child(even) .service-image {
-  order: 1;
-}
-
-.service p,
 .contact-grid h2 + p {
   max-width: 45ch;
   margin-top: 1rem;
-}
-
-.service p {
-  color: var(--color-muted);
 }
 
 .contact-grid {
@@ -505,7 +564,6 @@ form button {
   }
 
   .detail-grid,
-  .service,
   .contact-grid,
   .testimonial-grid {
     grid-template-columns: 1fr;
@@ -555,8 +613,8 @@ form button {
     mask-image: linear-gradient(180deg, transparent, black 9% 89%, transparent);
   }
 
-  .service:nth-child(even) .service-image {
-    order: 0;
+  .service-copy {
+    margin: -1.25rem 1rem 0;
   }
 }
 

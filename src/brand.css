@@ -19,6 +19,7 @@
 :root {
   --red-backing-shadow: clamp(0.45rem, 1.4vw, 1.35rem)
     clamp(0.5rem, 1.3vw, 1.25rem) 0 var(--color-logo);
+  --color-service-panel: #f5f0e8;
   --color-linen-base: #e9dfd3;
   --linen-texture:
     linear-gradient(
