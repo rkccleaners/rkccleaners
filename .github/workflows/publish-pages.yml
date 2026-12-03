@@ -16,18 +16,17 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publish:
+  prepare:
     if: github.event_name == 'pull_request_target' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: write
       actions: read
-      pull-requests: write
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
+    outputs:
+      publish: ${{ steps.target.outputs.publish }}
       url: ${{ steps.target.outputs.url }}
+      number: ${{ steps.target.outputs.number }}
+      mode: ${{ steps.target.outputs.mode }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -103,52 +102,41 @@ jobs:
             git commit -m 'Update Pages snapshot'
             git push origin HEAD:gh-pages
           fi
-      - uses: actions/configure-pages@v5
-        if: steps.target.outputs.publish == 'true'
       - uses: actions/upload-pages-artifact@v3
         if: steps.target.outputs.publish == 'true'
-        id: pages-artifact
         with:
           path: published
-      - name: Wait for Pages artifact metadata
-        if: steps.target.outputs.publish == 'true'
-        uses: actions/github-script@v7
-        env:
-          PAGES_ARTIFACT_ID: ${{ steps.pages-artifact.outputs.artifact_id }}
-        with:
-          script: |
-            const artifactId = process.env.PAGES_ARTIFACT_ID;
-            if (!artifactId) throw new Error('The Pages upload did not return an artifact ID.');
-            for (let attempt = 0; attempt < 12; attempt += 1) {
-              const { data } = await github.rest.actions.listWorkflowRunArtifacts({
-                ...context.repo,
-                run_id: context.runId,
-                name: 'github-pages',
-              });
-              if (data.artifacts.some(artifact => String(artifact.id) === artifactId && !artifact.expired)) return;
-              await new Promise(resolve => setTimeout(resolve, 5000));
-            }
-            throw new Error(`Pages artifact ${artifactId} was uploaded but did not appear in the workflow artifact list.`);
+
+  deploy:
+    needs: prepare
+    if: needs.prepare.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+      pull-requests: write
+    environment:
+      name: github-pages
+      url: ${{ needs.prepare.outputs.url }}
+    steps:
+      - uses: actions/configure-pages@v5
       - uses: actions/deploy-pages@v4
-        if: steps.target.outputs.publish == 'true'
-        id: deploy
       - name: Reviewer link
-        if: steps.target.outputs.publish == 'true'
         env:
-          PR_NUMBER: ${{ steps.target.outputs.number }}
-          PUBLISH_MODE: ${{ steps.target.outputs.mode }}
-          PREVIEW_URL: ${{ steps.target.outputs.url }}
+          PR_NUMBER: ${{ needs.prepare.outputs.number }}
+          PUBLISH_MODE: ${{ needs.prepare.outputs.mode }}
+          PREVIEW_URL: ${{ needs.prepare.outputs.url }}
         run: |
           if [ -n "$PR_NUMBER" ] && [ "$PUBLISH_MODE" = update ]; then
             echo "Preview: $PREVIEW_URL" >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Post reviewer link
-        if: steps.target.outputs.publish == 'true' && steps.target.outputs.number != ''
+        if: needs.prepare.outputs.number != ''
         uses: actions/github-script@v7
         env:
-          PR_NUMBER: ${{ steps.target.outputs.number }}
-          PUBLISH_MODE: ${{ steps.target.outputs.mode }}
-          PREVIEW_URL: ${{ steps.target.outputs.url }}
+          PR_NUMBER: ${{ needs.prepare.outputs.number }}
+          PUBLISH_MODE: ${{ needs.prepare.outputs.mode }}
+          PREVIEW_URL: ${{ needs.prepare.outputs.url }}
         with:
           script: |
             const issue_number = Number(process.env.PR_NUMBER);
