@@ -107,7 +107,7 @@ export function initScrollReveals() {
 
   const fadeTargets = [
     'main :is(.eyebrow, .hero-copy h1, .hero-description, .hero-ribbon li)',
-    'main :is(.service h3, .service p, .interior-copy p, .interior-copy .button, img, .image-placeholder)',
+    'main :is(.service h3, .service p, .service-media, .interior-copy p, .interior-copy .button, img, .image-placeholder)',
     'main :is(.testimonial-grid figure, .contact-grid > div p, .contact-details, .contact-grid form)',
     '.site-footer :is(.footer-columns > *, .footer-bottom)',
   ];

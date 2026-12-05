@@ -1,6 +1,6 @@
 <div class="service-list">
   <article class="service" id="commercial-laundry" tabindex="-1">
-    <div class="service-image image-placeholder">
+    <div class="service-media">
       <video
         aria-label="Commercial laundry washing at RKC Cleaners"
         loop
@@ -9,19 +9,19 @@
         muted
         playsinline
         preload="none"
-        poster="/media/site-videos/wash.jpg"
+        poster="/media/site-videos/linens.jpg"
       >
-        <source src="/media/site-videos/wash.mp4" type="video/mp4" />
+        <source src="/media/site-videos/linens.mp4" type="video/mp4" />
       </video>
     </div>
-    <div>
+    <div class="service-copy">
       <h3 class="text-navy">Commercial laundry</h3>
       <p>
         We clean linens for guest rooms, spas, and dining areas using
         state-of-the-art laundry equipment, including our commercial tunnel
         washer, and high-quality laundry cleaning products.
       </p>
-      <ul class="mt-4 grid gap-2 text-muted" role="list">
+      <ul role="list">
         <li>
           <strong>Guest rooms:</strong> Sheets, pillowcases, and bath towels
         </li>
@@ -33,7 +33,7 @@
     </div>
   </article>
   <article class="service" id="guest-valet" tabindex="-1">
-    <div class="service-image image-placeholder">
+    <div class="service-media">
       <video
         aria-label="Guest valet dry cleaning at RKC Cleaners"
         loop
@@ -47,25 +47,20 @@
         <source src="/media/site-videos/dry-clean.mp4" type="video/mp4" />
       </video>
     </div>
-    <div>
+    <div class="service-copy">
       <h3 class="text-navy">Guest valet</h3>
       <p>
         We provide dry cleaning and alterations for hotel guests, with special
         care for wedding gowns and other premium garments.
       </p>
-      <details class="mt-4">
-        <summary
-          class="w-fit cursor-pointer font-semibold text-accent underline underline-offset-4"
-        >
-          See all guest valet services
-        </summary>
-        <ul class="mt-3 list-disc space-y-1 pl-5 text-muted">
-          <li>Dry cleaning for hotel guests</li>
-          <li>Garment alterations</li>
-          <li>Wedding gown cleaning</li>
-          <li>Cleaning for other premium garments</li>
-        </ul>
-      </details>
+      <ul role="list">
+        <li><strong>Dry cleaning:</strong> Garment care for hotel guests</li>
+        <li><strong>Alterations:</strong> Adjustments to guest garments</li>
+        <li>
+          <strong>Specialty care:</strong> Wedding gowns and other premium
+          garments
+        </li>
+      </ul>
     </div>
   </article>
 </div>
