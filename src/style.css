@@ -233,7 +233,7 @@ h2,
 h3,
 .opening-line {
   font-family: var(--font-heading);
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: -0.025em;
   line-height: 1.03;
   text-wrap: balance;
@@ -242,7 +242,6 @@ h3,
 h1,
 .opening-line {
   font-size: clamp(2.75rem, 4.5vw, 4.5rem);
-  font-weight: 600;
 }
 
 h2 {
