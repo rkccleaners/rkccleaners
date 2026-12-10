@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RKC Cleaners — Desktop design reference</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>.reference{max-width:76rem;margin:auto;padding:4rem 2rem}.reference section{margin-block:4rem}.reference h2{margin-bottom:1.5rem}.reference p{max-width:65ch;margin-block:1rem}.samples{flex-wrap:wrap;align-items:center;gap:1.5rem;display:flex}.swatch{border:1px solid var(--color-line);align-items:end;width:10rem;height:6rem;padding:.75rem;display:flex}.linen-sample{background:var(--linen-texture) var(--color-linen-base);min-height:22rem;padding:3rem;position:relative;overflow:hidden}.glass-sample{background:var(--glass-sheen) #ffffff2e;-webkit-backdrop-filter:blur(6px) var(--glass-color-filter);backdrop-filter:blur(6px) var(--glass-color-filter);border:1px solid #fff9;border-radius:48% 40% 42% 30%;position:absolute;inset:20% 8% 10% 45%}.sample-nav{background:var(--glass-sheen) #ffffffc7;align-items:center;gap:2rem;padding:1rem 2rem;display:flex}.sample-nav>a:not(.button){background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s}.sample-nav>a:not(.button):hover{background-size:100% 1px}.reference small{color:var(--color-muted)}.reference a:not(.button,.wordmark){color:var(--color-accent)}</style>
+    <link rel="stylesheet" crossorigin href="/rkccleaners/assets/style-zUf0Fa0U.css">
+  </head>
+  <body>
+    <main class="reference">
+      <a class="wordmark" href="../" aria-label="RKC Cleaners homepage"></a>
+      <h1>Desktop design reference</h1>
+      <p>
+        Current foundations from the hero, navigation, hover preview, and
+        homepage footer. Linen and curved glass belong in standout sections.
+      </p>
+      <p>
+        <a href="./design.md">Read the written guide</a> ·
+        <a href="../">View the live components on the homepage</a>
+      </p>
+      <section aria-labelledby="colors">
+        <h2 id="colors">Color</h2>
+        <div class="samples">
+          <div
+            class="swatch"
+            style="background: var(--color-accent); color: white"
+          >
+            Blue · #154679
+          </div>
+          <div
+            class="swatch"
+            style="background: var(--color-logo); color: white"
+          >
+            Logo · #d10026
+          </div>
+          <div class="swatch" style="background: var(--color-page)">
+            White · #fff
+          </div>
+          <div class="swatch" style="background: var(--color-linen-base)">
+            Linen · #f9edd7
+          </div>
+          <div class="swatch" style="background: var(--color-surface)">
+            Quiet blue surface
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="type">
+        <h2 id="type">Typography</h2>
+        <div class="hero-copy">
+          <h1>Quality without<br />compromise</h1>
+        </div>
+        <p>
+          Lora gives display headings their character. Plus Jakarta Sans keeps
+          descriptions, navigation, and controls clear.
+        </p>
+        <h3>A supporting heading</h3>
+        <p style="color: var(--color-muted)">
+          For over 20 years, RKC Cleaners has served hotels across greater
+          Chicago with commercial laundry and guest valet services.
+        </p>
+      </section>
+      <section aria-labelledby="actions">
+        <h2 id="actions">Actions</h2>
+        <div class="samples">
+          <a class="button chrome-contact" href="../contact/"
+            ><span class="contact-label">Contact us</span
+            ><span aria-hidden="true">↗</span></a
+          ><button class="button" type="button">Hover or focus me</button>
+        </div>
+        <p>
+          <small
+            >Medium weight. Centered label. White fill expands from the center;
+            the optional arrow appears on interaction.</small
+          >
+        </p>
+      </section>
+      <section aria-labelledby="navigation">
+        <h2 id="navigation">Navigation</h2>
+        <nav class="sample-nav" aria-label="Reference navigation">
+          <a href="../services/">Services</a><a href="../about-us/">About us</a
+          ><a href="../testimonials/">Testimonials</a>
+        </nav>
+        <p>
+          Ordinary links use an animated underline. Open the homepage and hover
+          its navigation to see the complete linen and video preview.
+        </p>
+      </section>
+      <section aria-labelledby="materials">
+        <h2 id="materials">Linen and glass</h2>
+        <div class="linen-sample">
+          <h3>Warm texture,<br />soft light</h3>
+          <div class="glass-sample" aria-hidden="true"></div>
+        </div>
+        <p>
+          <small
+            >Material swatch only. The homepage provides the actual hero and
+            footer curves, moving linen, video framing, and focal blur.</small
+          >
+        </p>
+      </section>
+      <section aria-labelledby="compositions">
+        <h2 id="compositions">Signature compositions</h2>
+        <p>
+          <strong>Hero:</strong> linen and serif copy at left, immersive video
+          at right, asymmetric glass between them.
+        </p>
+        <p>
+          <strong>Hover preview:</strong> full-screen linen, large media above
+          the lower-left title, red logo at the lower right.
+        </p>
+        <p>
+          <strong>Footer:</strong> arched video at left, frosted edge, centered
+          content column at right, linen continuing to the bottom.
+        </p>
+        <p>
+          Mobile specifications are deferred. This reference documents the
+          current desktop direction.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

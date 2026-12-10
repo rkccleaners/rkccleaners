@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 76">
+  <defs>
+    <path id="cleaners-arc" d="M14 54a46 40 0 0 1 92 0" />
+  </defs>
+  <g fill="#aa1c29" font-family="Arial, sans-serif" text-anchor="middle">
+    <text font-size="13" font-weight="700" letter-spacing="2.5">
+      <textPath href="#cleaners-arc" startOffset="50%">CLEANERS</textPath>
+    </text>
+    <text x="60" y="65" font-size="43" font-weight="900" letter-spacing="-2">RKC</text>
+  </g>
+</svg>
