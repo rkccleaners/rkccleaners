@@ -7,31 +7,63 @@
       name="description"
       content="Get in touch with RKC Cleaners about laundry and guest valet for your hotel."
     />
-    <title>Contact Us | RKC Cleaners</title>
+    <title>Contact us | RKC Cleaners</title>
     <!-- include:head -->
     <script type="module" src="/src/contact.js"></script>
     <script src="https://web3forms.com/client/script.js" async defer></script>
   </head>
-  <body class="bg-page font-body text-ink" id="top">
+  <body class="contact-page bg-page font-body text-ink" id="top">
     <!-- include:header -->
     <main id="main">
-      <header class="page-band">
-        <div class="wrap">
-          <h1>Contact Us</h1>
+      <header class="page-band video-page-band">
+        <div class="page-band-media" aria-hidden="true">
+          <video
+            muted
+            loop
+            playsinline
+            disablepictureinpicture
+            disableremoteplayback
+            preload="auto"
+            poster="/media/site-videos/linens.jpg"
+          >
+            <source src="/media/site-videos/linens.mp4" type="video/mp4" />
+          </video>
         </div>
+        <div class="wrap"><h1>Contact us</h1></div>
       </header>
-      <section class="section bg-surface" aria-labelledby="contact-title">
-        <div class="wrap contact-grid contact-page-grid">
-          <div class="interior-copy">
+      <section
+        class="section bg-surface"
+        id="contact"
+        aria-labelledby="contact-title"
+      >
+        <div class="contact-linen" aria-hidden="true"><canvas></canvas></div>
+        <div class="contact-video-layer" aria-hidden="true">
+          <video
+            class="contact-background"
+            aria-hidden="true"
+            loop
+            muted
+            playsinline
+            disablepictureinpicture
+            disableremoteplayback
+            preload="none"
+          >
+            <source
+              src="/media/site-videos/contact-background.mp4"
+              type="video/mp4"
+            />
+          </video>
+        </div>
+        <div class="wrap contact-grid">
+          <div>
             <h2 id="contact-title">Reach out to us</h2>
-            <p>
+            <p class="text-muted">
               Have a question about laundry service for your hotel? Call or
               email RKC Cleaners.
             </p>
             <!-- include:contact-details -->
           </div>
           <!-- include:contact-form-live -->
-          <div class="image-placeholder" aria-hidden="true"></div>
         </div>
       </section>
     </main>

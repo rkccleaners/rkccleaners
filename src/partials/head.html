@@ -1,8 +1,54 @@
-<link rel="icon" href="/favicon.svg" />
+<script>
+  (() => {
+    try {
+      const saved = JSON.parse(
+        sessionStorage.getItem('rkc-page-transition') || 'null',
+      );
+      if (
+        saved?.path !== location.pathname ||
+        !saved.frame ||
+        matchMedia('(prefers-reduced-motion: reduce)').matches
+      )
+        return;
+      document.documentElement.dataset.pageTransition = 'arriving';
+      const cover = document.createElement('div');
+      cover.id = 'page-transition-cover';
+      cover.setAttribute('aria-hidden', 'true');
+      const image = new Image();
+      image.src = saved.frame;
+      cover.append(image);
+      document.documentElement.append(cover);
+    } catch {}
+  })();
+</script>
+<style>
+  #page-transition-cover {
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100dvh;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  #page-transition-cover img,
+  #page-transition-cover video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+  }
+</style>
+<link rel="icon" href="/wordmark.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
-  href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+  href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;600&display=swap"
   rel="stylesheet"
 />
 <link rel="stylesheet" href="/src/style.css" />

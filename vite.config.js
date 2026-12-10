@@ -4,6 +4,16 @@ import tailwindcss from '@tailwindcss/vite';
 
 const sitePartials = {
   name: 'site-partials',
+  generateBundle() {
+    this.emitFile({
+      type: 'asset',
+      fileName: 'docs/design.md',
+      source: readFileSync(
+        new URL('./docs/design.md', import.meta.url),
+        'utf8',
+      ),
+    });
+  },
   transformIndexHtml: {
     order: 'pre',
     handler(html) {
@@ -28,7 +38,9 @@ export default defineConfig({
     rolldownOptions: {
       input: [
         'index.html',
+        'docs/design-system.html',
         'services/index.html',
+        'about-us/index.html',
         'quality-commitment/index.html',
         'testimonials/index.html',
         'contact/index.html',

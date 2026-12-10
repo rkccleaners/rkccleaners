@@ -8,6 +8,8 @@ export function initLinenScene({
   columns = 64,
   rows = 80,
   pixelRatioLimit = 2,
+  active = true,
+  stationary = false,
 }) {
   const context = canvas.getContext('2d');
   if (!context) return;
@@ -20,8 +22,10 @@ export function initLinenScene({
   let height = 0;
   let time = 0;
   let previousFrame = 0;
+  let settleBy = 0;
   let frame = 0;
   let paused = reducedMotion.matches;
+  let enabled = active;
   const pointer = { clientX: null, clientY: null };
   const surfaces = [];
   const clothMotion = new Map();
@@ -257,6 +261,8 @@ export function initLinenScene({
     ];
     surfaces.push({ id, points, outline: edge.map((point) => point.screen) });
 
+    if (stationary) return;
+
     for (const x of [left + 7, left + 268]) {
       const pin = project(x, ropeHeight(x, line), line.depth - 3);
       const size = line.depth ? 0.7 : 1;
@@ -275,15 +281,17 @@ export function initLinenScene({
     context.clearRect(0, 0, width, height);
     surfaces.length = 0;
     for (const line of lines) {
-      context.beginPath();
-      for (let x = -1800; x <= 1800; x += 30) {
-        const point = project(x, ropeHeight(x, line), line.depth);
-        if (x === -1800) context.moveTo(point.x, point.y);
-        else context.lineTo(point.x, point.y);
+      if (!stationary) {
+        context.beginPath();
+        for (let x = -1800; x <= 1800; x += 30) {
+          const point = project(x, ropeHeight(x, line), line.depth);
+          if (x === -1800) context.moveTo(point.x, point.y);
+          else context.lineTo(point.x, point.y);
+        }
+        context.strokeStyle = '#46443f';
+        context.lineWidth = line.depth ? 1 : 1.6;
+        context.stroke();
       }
-      context.strokeStyle = '#46443f';
-      context.lineWidth = line.depth ? 1 : 1.6;
-      context.stroke();
       const offset = time * line.speed;
       const scale = project(1, 0, line.depth).x - project(0, 0, line.depth).x;
       const halfSpan = width / (2 * scale);
@@ -315,7 +323,7 @@ export function initLinenScene({
 
   function animate(now) {
     frame = 0;
-    if (paused || !visible || document.hidden) return;
+    if (!enabled || paused || !visible || document.hidden) return;
     if (previousFrame && now - previousFrame < 1000 / 30) {
       frame = requestAnimationFrame(animate);
       return;
@@ -324,15 +332,22 @@ export function initLinenScene({
     const elapsed = previousFrame
       ? Math.min(now - previousFrame, 50) / 1000
       : 0;
-    time += elapsed;
+    if (!stationary) time += elapsed;
     advanceCloth(elapsed);
     previousFrame = now;
     draw();
-    frame = requestAnimationFrame(animate);
+    if (!stationary || now < settleBy) frame = requestAnimationFrame(animate);
   }
 
   function ensureAnimation() {
-    if (!paused && visible && !document.hidden && !frame) {
+    if (
+      enabled &&
+      !paused &&
+      visible &&
+      !document.hidden &&
+      !frame &&
+      (!stationary || performance.now() < settleBy)
+    ) {
       previousFrame = 0;
       frame = requestAnimationFrame(animate);
     }
@@ -441,9 +456,14 @@ export function initLinenScene({
     );
     const speed = Math.hypot(dx, dy);
     if (!surface || speed < 0.1) return;
+    if (stationary) {
+      settleBy = performance.now() + 1800;
+      ensureAnimation();
+    }
     const nodes = motionFor(surface.id);
     const scale = project(1, 0, 0).x - project(0, 0, 0).x;
-    const impulse = Math.min(340, speed * 16) / scale;
+    const impulse =
+      (Math.min(340, speed * 16) / scale) * (stationary ? 1.25 : 1);
     for (let row = 1; row <= motionRows; row += 1) {
       for (let column = 0; column <= motionColumns; column += 1) {
         const point =
@@ -474,4 +494,10 @@ export function initLinenScene({
   region.addEventListener('pointerup', (event) => {
     if (event.pointerType === 'touch') clearPointer();
   });
+
+  return (enabledForRegion) => {
+    if (enabled === enabledForRegion) return;
+    enabled = enabledForRegion;
+    updatePlayback();
+  };
 }
