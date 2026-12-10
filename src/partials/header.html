@@ -1,9 +1,24 @@
 <a class="skip-link" href="#main">Skip to content</a>
+<div class="nav-preview" aria-hidden="true">
+  <canvas></canvas>
+  <div class="nav-preview-media">
+    <video
+      muted
+      loop
+      playsinline
+      disablepictureinpicture
+      preload="metadata"
+      poster="/media/site-videos/linens.jpg"
+      src="/media/site-videos/linens.mp4"
+    ></video>
+  </div>
+
+  <p class="nav-preview-title"></p>
+  <span class="wordmark nav-preview-logo"></span>
+</div>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="wordmark" href="%BASE_URL%" aria-label="RKC Cleaners home"
-      >RKC<span>CLEANERS</span></a
-    >
+    <a class="wordmark" href="%BASE_URL%" aria-label="RKC Cleaners home"></a>
     <button
       class="header-menu"
       type="button"
@@ -14,23 +29,15 @@
       <span class="menu-icon" aria-hidden="true"></span>
     </button>
     <nav class="site-nav" id="site-navigation" aria-label="Main navigation">
-      <details class="services-menu">
-        <summary>
-          Services<span class="services-chevron" aria-hidden="true"></span>
-        </summary>
-        <ul class="services-links">
-          <li>
-            <a href="%BASE_URL%services/#commercial-laundry"
-              >Commercial Laundry</a
-            >
-          </li>
-          <li><a href="%BASE_URL%services/#guest-valet">Guest Valet</a></li>
-        </ul>
-      </details>
-      <a href="%BASE_URL%quality-commitment/">Quality Commitment</a>
-      <a href="%BASE_URL%testimonials/">Testimonials</a>
-      <a class="button chrome-contact contact-cta" href="%BASE_URL%contact/"
-        >Contact us <span aria-hidden="true">↗</span></a
+      <a href="%BASE_URL%services/" data-preview="linens">Services</a>
+      <a href="%BASE_URL%about-us/" data-preview="team">About us</a>
+      <a href="%BASE_URL%testimonials/" data-preview="wash">Testimonials</a>
+      <a
+        class="button chrome-contact contact-cta"
+        href="%BASE_URL%contact/"
+        data-preview="main-loop"
+        ><span class="contact-label">Contact us</span>
+        <span aria-hidden="true">↗</span></a
       >
     </nav>
   </div>

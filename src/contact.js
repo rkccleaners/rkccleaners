@@ -19,8 +19,7 @@ form.addEventListener('submit', async (event) => {
     });
     const result = await response.json();
     if (!result.success) throw new Error(result.message);
-    // Relative so PR previews stay on their own thank-you page.
-    location.assign(new URL('../thank-you/', location.href));
+    location.assign(form.dataset.successUrl);
   } catch {
     status.textContent =
       'Sorry, your message could not be sent. Please try again.';
