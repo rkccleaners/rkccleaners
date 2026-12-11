@@ -1664,3 +1664,314 @@ body:has(.video-page-band) .site-header.is-over-hero::before {
   position: absolute;
   margin: 0;
 }
+
+.service-preview-filter {
+  position: absolute;
+  pointer-events: none;
+}
+
+.hover-service-previews .service-preview-still {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+  filter: url('#service-red-tone')
+    brightness(var(--service-still-brightness, 1));
+  opacity: 1;
+  pointer-events: none;
+}
+
+.hover-service-previews .is-playing .service-preview-still {
+  opacity: 0;
+}
+
+.service-preview-control {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.service-preview-control:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hover-service-previews .service-preview-still {
+    transition: none;
+  }
+}
+
+#services.hover-service-previews {
+  padding-block: 0;
+}
+
+#services.hover-service-previews > h2 {
+  padding-block: 2rem;
+}
+
+#services.hover-service-previews .service-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  transition: grid-template-columns 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  width: calc(100% - 2 * var(--page-inset));
+  max-width: none;
+  gap: 0;
+  margin: 0 auto;
+  padding: 0;
+}
+
+#services.hover-service-previews .service {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: stretch;
+  gap: 0;
+  height: clamp(30rem, 65vh, 42rem);
+  min-height: 0;
+  margin: 0;
+  padding: clamp(1.5rem, 3.5vw, 4rem);
+  overflow: hidden;
+  background: #333;
+  color: white;
+}
+
+#services.hover-service-previews .service::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(to top, rgb(0 0 0 / 75%), transparent 70%);
+  pointer-events: none;
+  content: '';
+}
+
+#services.hover-service-previews .service-media {
+  border-radius: 0;
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+#services.hover-service-previews .service-heading,
+#services.hover-service-previews .service-copy {
+  pointer-events: none;
+}
+
+#services.hover-service-previews h3,
+#services.hover-service-previews .service-copy {
+  color: white;
+}
+
+#services.hover-service-previews .service-copy {
+  max-width: 52ch;
+  max-height: 0;
+  margin-top: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    max-height 350ms ease,
+    opacity 250ms ease,
+    margin-top 350ms ease;
+}
+
+#services.hover-service-previews .is-active .service-copy {
+  max-height: 24rem;
+  margin-top: 1rem;
+  opacity: 1;
+}
+
+#services.hover-service-previews
+  .service:has(.service-preview-control:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: -3px;
+}
+
+@media (width > 760px) {
+  #services.hover-service-previews
+    .service-list:has(.service:first-child.is-active) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  #services.hover-service-previews
+    .service-list:has(.service:last-child.is-active) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+
+@media (width <= 760px) {
+  #services.hover-service-previews .service-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #services.hover-service-previews .service-copy,
+  #services.hover-service-previews .service-list {
+    transition: none;
+  }
+}
+
+#quality.company-story {
+  margin-block-start: clamp(3rem, 6vw, 5rem);
+}
+
+#quality.company-story::before {
+  content: none;
+}
+
+.company-story-facts strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.company-story-facts strong span {
+  color: inherit;
+}
+
+.testimonial-grid figcaption {
+  color: var(--color-highlight);
+}
+
+.company-story-highlights {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+}
+
+.company-story-highlights li {
+  padding: clamp(2rem, 3vw, 3rem) clamp(1.5rem, 2.5vw, 2.5rem);
+  background: var(--color-page);
+  color: var(--color-ink);
+  border: 1px solid var(--color-line);
+}
+
+.company-story-highlights li + li {
+  border-inline-start: 0;
+}
+
+@media (width <= 760px) {
+  .company-story-highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .company-story-highlights li + li {
+    border-inline-start: 1px solid var(--color-line);
+    border-block-start: 0;
+  }
+}
+
+.company-story .company-story-highlights p {
+  margin-block-start: 1.25rem;
+}
+
+#quality .company-story-grid {
+  row-gap: clamp(2rem, 4vw, 3rem);
+}
+
+#quality.company-story {
+  padding-block-end: clamp(4rem, 8vw, 7rem);
+}
+
+.company-story-highlights h3 {
+  color: var(--color-accent);
+}
+
+.company-story-highlights p {
+  color: var(--color-muted);
+}
+
+img,
+video,
+.service-media,
+.nav-preview-media,
+.image-placeholder {
+  border-radius: 0;
+}
+
+.expert-cleaning-title {
+  margin-block-end: 2.5rem;
+}
+
+.expert-cleaning-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  padding: 1px;
+  background: var(--color-line);
+}
+
+.expert-cleaning-grid > li {
+  padding: clamp(2rem, 3vw, 3rem);
+  background: var(--color-page);
+}
+
+.expert-cleaning-grid h3 {
+  color: var(--color-accent);
+}
+
+.expert-cleaning-grid p {
+  margin-block-start: 1.25rem;
+  color: var(--color-muted);
+}
+
+.expert-cleaning-grid > .expert-cleaning-video {
+  grid-column: 1 / -1;
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  height: clamp(20rem, 38vw, 34rem);
+}
+
+.expert-cleaning-video video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (width <= 760px) {
+  .expert-cleaning-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+}
+
+.expert-cleaning-title {
+  font-family: var(--font-heading);
+  font-size: var(--type-display);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.06;
+  color: var(--color-accent);
+}
+
+.expert-cleaning-section {
+  background: linear-gradient(
+    to bottom,
+    var(--color-quiet-warm) calc(100% - clamp(4rem, 8vw, 7rem)),
+    var(--color-page) 100%
+  );
+}
+
+main:has(.expert-cleaning-section) + .site-footer {
+  background: var(--color-page);
+}
+
+.expert-cleaning-section .expert-cleaning-title {
+  color: var(--color-accent);
+}

@@ -2,7 +2,7 @@
   position: relative;
   aspect-ratio: 1.9;
   border: 1px solid rgb(171 177 190 / 38%);
-  border-radius: var(--radius-panel);
+  border-radius: 0;
   background: linear-gradient(
     145deg,
     rgb(255 255 255 / 76%),

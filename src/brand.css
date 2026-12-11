@@ -15,7 +15,7 @@
   --font-heading: Lora, Georgia, serif;
   --radius-button: 999px;
   --radius-panel: 1rem;
-  --radius-media-curve: clamp(2rem, 5vw, 5rem);
+  --radius-media-curve: 0;
   --type-display: 58px;
   --type-heading: 29px;
   --type-body: 16px;
