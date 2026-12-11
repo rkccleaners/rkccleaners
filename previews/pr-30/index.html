@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+  <head><meta name="robots" content="noindex">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="RKC Cleaners commercial laundry and guest valet website prototype."
+    />
+    <title>RKC Cleaners | Commercial Laundry Services</title>
+
+    <script>
+      if (
+        matchMedia(
+          '(width > 760px) and (hover: hover) and (prefers-reduced-motion: no-preference)',
+        ).matches &&
+        !location.hash
+      ) {
+        document.documentElement.classList.add('has-opening-screen');
+        setTimeout(
+          () => document.documentElement.classList.remove('has-opening-screen'),
+          2500,
+        );
+      }
+    </script>
+    <script>
+      (() => {
+        try {
+          const saved = JSON.parse(
+            sessionStorage.getItem('rkc-page-transition') || 'null',
+          );
+          if (
+            saved?.path !== location.pathname ||
+            !saved.frame ||
+            matchMedia('(prefers-reduced-motion: reduce)').matches
+          )
+            return;
+          document.documentElement.dataset.pageTransition = 'arriving';
+          const cover = document.createElement('div');
+          cover.id = 'page-transition-cover';
+          cover.setAttribute('aria-hidden', 'true');
+          const image = new Image();
+          image.src = saved.frame;
+          cover.append(image);
+          document.documentElement.append(cover);
+        } catch {}
+      })();
+    </script>
+    <style>#page-transition-cover{z-index:1000;pointer-events:none;width:100vw;height:100dvh;position:fixed;top:0;left:0;overflow:hidden}#page-transition-cover img,#page-transition-cover video{object-fit:cover;width:100%;max-width:none;height:100%;display:block;position:absolute;top:0;left:0}</style>
+    <link rel="icon" href="/rkccleaners/previews/pr-30/wordmark.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://web3forms.com/client/script.js" async defer></script>
+    <script type="module" crossorigin src="/rkccleaners/previews/pr-30/assets/modulepreload-polyfill-P2Xu9kJm.js"></script>
+    <script type="module" crossorigin src="/rkccleaners/previews/pr-30/assets/gsap-CvDoa17S.js"></script>
+    <script type="module" crossorigin src="/rkccleaners/previews/pr-30/assets/linen-scene-DkPDeyvy.js"></script>
+    <script type="module" crossorigin src="/rkccleaners/previews/pr-30/assets/header-menu-C_ZMwGxn.js"></script>
+    <script type="module" crossorigin src="/rkccleaners/previews/pr-30/assets/main-CubBomzK.js"></script>
+    <script type="module" crossorigin src="/rkccleaners/previews/pr-30/assets/contact-BNwfQO3o.js"></script>
+    <link rel="stylesheet" crossorigin href="/rkccleaners/previews/pr-30/assets/style-goml1-wm.css">
+  </head>
+  <body class="bg-page font-body text-ink" id="top">
+    <div class="opening-screen" aria-hidden="true"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="nav-preview" aria-hidden="true">
+      <canvas></canvas>
+      <div class="nav-preview-media">
+        <video
+          muted
+          loop
+          playsinline
+          disablepictureinpicture
+          preload="metadata"
+          poster="/rkccleaners/previews/pr-30/media/site-videos/linens.jpg"
+          src="/rkccleaners/previews/pr-30/media/site-videos/linens.mp4"
+        ></video>
+      </div>
+    
+      <p class="nav-preview-title"></p>
+      <span class="wordmark nav-preview-logo"></span>
+    </div>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="wordmark" href="/rkccleaners/previews/pr-30/" aria-label="RKC Cleaners home"></a>
+        <button
+          class="header-menu"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-navigation"
+        >
+          <span class="header-menu-label sr-only">Menu</span>
+          <span class="menu-icon" aria-hidden="true"></span>
+        </button>
+        <nav class="site-nav" id="site-navigation" aria-label="Main navigation">
+          <a href="/rkccleaners/previews/pr-30/services/" data-preview="linens">Services</a>
+          <a href="/rkccleaners/previews/pr-30/about-us/" data-preview="team">About us</a>
+          <a href="/rkccleaners/previews/pr-30/testimonials/" data-preview="wash">Testimonials</a>
+          <a
+            class="button chrome-contact contact-cta"
+            href="/rkccleaners/previews/pr-30/contact/"
+            data-preview="main-loop"
+            ><span class="contact-label">Contact us</span>
+            <span aria-hidden="true">↗</span></a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-intro">
+          <div class="hero-linen" aria-hidden="true"><canvas></canvas></div>
+          <div class="wrap hero-grid">
+            <div class="hero-copy">
+              <div class="hero-text">
+                <h1 class="text-navy" id="hero-title">
+                  <span class="hero-quality">Quality</span>
+                  without<br />compromise
+                </h1>
+                <p class="hero-description text-muted">
+                  For over 20 years, RKC Cleaners has served hotels across
+                  greater Chicago with commercial laundry and guest valet
+                  services.
+                </p>
+              </div>
+              <svg hidden aria-hidden="true">
+                <defs>
+                  <g id="hero-award-laurel" fill="currentColor">
+                    <path
+                      d="M51 92C24 88 8 67 9 45c0-14 7-27 17-38"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.3"
+                    />
+                    <path
+                      d="M25 10c-1-7 3-9 8-9-1 5-4 9-8 9ZM20 17c-7 0-10-4-10-10 6 1 10 4 10 10Zm0 1c3-6 8-7 13-4-3 4-8 6-13 4ZM13 29C6 27 4 23 5 17c6 2 9 6 8 12Zm1 1c4-6 9-7 14-4-4 5-8 6-14 4ZM9 43C2 40 1 35 3 29c6 4 8 8 6 14Zm1 1c4-6 9-6 14-3-4 4-9 6-14 3ZM11 57C4 56 1 51 1 45c6 2 10 6 10 12Zm1 1c1-6 6-9 12-7-3 5-6 8-12 7ZM17 71C9 72 5 69 3 63c7-1 12 2 14 8Zm1 0c-1-6 3-10 8-11-1 6-3 10-8 11ZM28 82c-7 4-12 2-16-3 6-3 12-2 16 3Zm1 0c-3-5-1-10 4-13 1 6 0 10-4 13ZM43 90c-6 5-11 5-16 1 5-4 11-5 16-1Zm1 0c-4-4-4-9 0-13 3 5 3 9 0 13Z"
+                    />
+                  </g>
+                </defs>
+              </svg>
+              <ul class="hero-ribbon" aria-label="Our business">
+                <li>
+                  <svg
+                    class="hero-award-wreath"
+                    viewBox="0 0 120 100"
+                    aria-hidden="true"
+                  >
+                    <use href="#hero-award-laurel" />
+                    <use
+                      href="#hero-award-laurel"
+                      transform="translate(120 0) scale(-1 1)"
+                    />
+                  </svg>
+                  <span class="hero-ribbon-years">20+</span>
+                  <strong>Years of<br />Business</strong>
+                </li>
+                <li>
+                  <svg
+                    class="hero-award-wreath"
+                    viewBox="0 0 120 100"
+                    aria-hidden="true"
+                  >
+                    <use href="#hero-award-laurel" />
+                    <use
+                      href="#hero-award-laurel"
+                      transform="translate(120 0) scale(-1 1)"
+                    />
+                  </svg>
+                  <strong>Family<br />Owned</strong>
+                </li>
+                <li>
+                  <svg
+                    class="hero-award-wreath"
+                    viewBox="0 0 120 100"
+                    aria-hidden="true"
+                  >
+                    <use href="#hero-award-laurel" />
+                    <use
+                      href="#hero-award-laurel"
+                      transform="translate(120 0) scale(-1 1)"
+                    />
+                  </svg>
+                  <strong>Best<br />Customer<br />Service</strong>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="hero-video-panel">
+            <video
+              class="hero-video"
+              aria-label="A look inside RKC Cleaners"
+              loop
+              disablepictureinpicture
+              disableremoteplayback
+              muted
+              playsinline
+              preload="none"
+              poster="/rkccleaners/previews/pr-30/media/site-videos/main-loop.jpg"
+            >
+              <source src="/rkccleaners/previews/pr-30/media/site-videos/main-loop.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </div>
+      </section>
+
+      <svg
+        width="0"
+        height="0"
+        aria-hidden="true"
+        class="service-preview-filter"
+      >
+        <defs>
+          <filter id="service-red-tone" color-interpolation-filters="sRGB">
+            <feColorMatrix type="saturate" values="0" />
+            <feComponentTransfer>
+              <feFuncR type="linear" slope="1" intercept="0" />
+              <feFuncG type="linear" slope="1" intercept="0" />
+              <feFuncB type="linear" slope="1" intercept="0" />
+            </feComponentTransfer>
+          </filter>
+        </defs>
+      </svg>
+      <section
+        class="section hover-service-previews"
+        id="services"
+        aria-labelledby="services-title"
+      >
+        <h2 class="wrap" id="services-title">What we do</h2>
+        <div class="wrap service-list">
+          <article class="service" id="commercial-laundry" tabindex="-1">
+            <header class="service-heading">
+              <h3>Commercial laundry</h3>
+            </header>
+            <div class="service-media">
+              <video
+                aria-label="Commercial laundry washing at RKC Cleaners"
+                loop
+                disablepictureinpicture
+                disableremoteplayback
+                muted
+                playsinline
+                preload="none"
+                poster="/rkccleaners/previews/pr-30/media/site-videos/linens.jpg"
+                data-first-frame="/rkccleaners/previews/pr-30/media/site-videos/linens-first-frame.jpg"
+                data-preview-start="5.33366738013699"
+              >
+                <source src="/rkccleaners/previews/pr-30/media/site-videos/linens.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="service-copy">
+              <p>
+                We clean linens for guest rooms, spas, and dining areas using
+                state-of-the-art laundry equipment, including our commercial tunnel
+                washer, and high-quality laundry cleaning products.
+              </p>
+              <ul role="list">
+                <li>
+                  <strong>Guest rooms:</strong> Sheets, pillowcases, comforters, and
+                  bath towels
+                </li>
+                <li><strong>Spa:</strong> Spa towels and robes</li>
+                <li>
+                  <strong>Food &amp; beverage:</strong> Tablecloths and cloth napkins
+                </li>
+              </ul>
+            </div>
+          </article>
+          <article class="service" id="guest-valet" tabindex="-1">
+            <header class="service-heading">
+              <h3>Guest valet</h3>
+            </header>
+            <div class="service-media">
+              <video
+                aria-label="Guest valet dry cleaning at RKC Cleaners"
+                loop
+                disablepictureinpicture
+                disableremoteplayback
+                muted
+                playsinline
+                preload="none"
+                poster="/rkccleaners/previews/pr-30/media/site-videos/dry-clean.jpg"
+                data-first-frame="/rkccleaners/previews/pr-30/media/site-videos/dry-clean-first-frame.jpg"
+                data-preview-start="4.4674201598887"
+              >
+                <source src="/rkccleaners/previews/pr-30/media/site-videos/dry-clean.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="service-copy">
+              <p>
+                We provide dry cleaning and alterations for hotel guests, with special
+                care for wedding gowns and other premium garments.
+              </p>
+              <ul role="list">
+                <li><strong>Dry cleaning:</strong> Garment care for hotel guests</li>
+                <li><strong>Alterations:</strong> Adjustments to guest garments</li>
+                <li>
+                  <strong>Specialty care:</strong> Wedding gowns and other premium
+                  garments
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section
+        class="section company-story"
+        id="quality"
+        aria-labelledby="quality-title"
+      >
+        <div class="wrap company-story-grid">
+          <div class="interior-copy">
+            <h2 id="quality-title">What sets us apart</h2>
+            <p>
+              We’re known for our exceptional service, and we understand that
+              every hotel is different. Talk to us about any special
+              accommodations your hotel needs—we’re here to help.
+            </p>
+          </div>
+          <ul class="company-story-facts" aria-label="RKC Cleaners at a glance">
+            <li>
+              <strong>20+</strong
+              ><span>Years serving greater Chicago hotels</span>
+            </li>
+            <li>
+              <strong>2</strong
+              ><span>Core services: commercial laundry and guest valet</span>
+            </li>
+            <li><strong>24/7</strong><span>Service around the clock</span></li>
+          </ul>
+          <ul class="company-story-highlights" role="list">
+            <li>
+              <h3>Experienced team</h3>
+              <p>
+                Employees with 10+ years of expertise in laundry and garment
+                care.
+              </p>
+            </li>
+            <li>
+              <h3>Quick communication</h3>
+              <p>
+                Responsive communication to keep your hotel’s laundry needs on
+                track.
+              </p>
+            </li>
+            <li>
+              <h3>State-of-the-art engineering</h3>
+              <p>
+                Modern laundry equipment built for efficient, consistent care.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section
+        class="section wrap"
+        id="testimonials"
+        aria-labelledby="testimonials-title"
+      >
+        <h2 id="testimonials-title" tabindex="-1">What customers say</h2>
+        <div class="testimonial-grid">
+          <figure>
+            <blockquote>
+              “Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi feugiat
+              magna eu nisi tristique.”
+            </blockquote>
+            <figcaption>John Doe</figcaption>
+          </figure>
+          <figure>
+            <blockquote>
+              “Pellentesque habitant morbi tristique senectus et netus et malesuada
+              fames ac turpis egestas.”
+            </blockquote>
+            <figcaption>John Doe</figcaption>
+          </figure>
+          <figure>
+            <blockquote>
+              “Nullam ultrices erat non lacus imperdiet, ut condimentum nibh tincidunt.
+              Aenean euismod.”
+            </blockquote>
+            <figcaption>John Doe</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section
+        class="section bg-surface"
+        id="contact"
+        aria-labelledby="contact-title"
+      >
+        <div class="contact-linen" aria-hidden="true"><canvas></canvas></div>
+        <div class="contact-video-layer" aria-hidden="true">
+          <video
+            class="contact-background"
+            aria-hidden="true"
+            loop
+            muted
+            playsinline
+            disablepictureinpicture
+            disableremoteplayback
+            preload="none"
+          >
+            <source
+              src="/rkccleaners/previews/pr-30/media/site-videos/contact-background.mp4"
+              type="video/mp4"
+            />
+          </video>
+        </div>
+        <div class="wrap contact-grid">
+          <div>
+            <h2 id="contact-title">Contact us</h2>
+            <p class="text-muted">
+              Have a question about laundry service for your hotel? Call or
+              email RKC Cleaners.
+            </p>
+            <ul class="contact-details mt-5 space-y-2 text-muted">
+              <li>
+                <a class="text-accent underline underline-offset-4" href="tel:+18475938888"
+                  >847-593-8888</a
+                >
+              </li>
+              <li>
+                <a
+                  class="text-accent underline underline-offset-4"
+                  href="mailto:customerservice@rkccleaners.com"
+                  >customerservice@rkccleaners.com</a
+                >
+              </li>
+              <li>Office availability: Monday–Saturday, 8 a.m.–5 p.m.</li>
+            </ul>
+          </div>
+          <!-- Web3Forms access keys are public by design; restrict allowed domains in the Web3Forms dashboard. -->
+          <form
+            id="contact-form"
+            class="contact-form"
+            action="https://api.web3forms.com/submit"
+            method="POST"
+            data-success-url="/rkccleaners/previews/pr-30/thank-you/"
+          >
+            <input
+              type="hidden"
+              name="access_key"
+              value="7ac83a51-cf1e-44a8-bbcf-2ca913540f2a"
+            />
+            <input
+              type="hidden"
+              name="subject"
+              value="New message from the RKC Cleaners website"
+            />
+            <input type="hidden" name="from_name" value="RKC Cleaners website" />
+            <input
+              type="checkbox"
+              name="botcheck"
+              class="hidden"
+              tabindex="-1"
+              autocomplete="off"
+            />
+          
+            <label class="contact-field">
+              Name
+              <input type="text" name="name" autocomplete="name" required />
+            </label>
+            <label class="contact-field">
+              Email
+              <input type="email" name="email" autocomplete="email" required />
+            </label>
+            <label class="contact-field">
+              <span>Phone <span class="contact-optional">(optional)</span></span>
+              <input type="tel" name="phone" autocomplete="tel" />
+            </label>
+            <label class="contact-field">
+              <span id="message-label">Message</span>
+              <span id="message-hint" class="font-normal text-muted">
+                Tell us your hotel’s location, which services you need, and how often
+                you’d like pickup.
+              </span>
+              <textarea
+                name="message"
+                rows="6"
+                aria-labelledby="message-label"
+                aria-describedby="message-hint"
+                required
+              ></textarea>
+            </label>
+          
+            <div class="h-captcha" data-captcha="true"></div>
+          
+            <button class="button" type="submit">Send message</button>
+            <p id="contact-status" class="contact-status" role="status"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-panel">
+        <canvas class="footer-linen-scene" aria-hidden="true"></canvas>
+        <div class="footer-columns">
+          <div class="footer-brand">
+            <a
+              class="wordmark"
+              href="/rkccleaners/previews/pr-30/"
+              aria-label="RKC Cleaners home"
+            ></a>
+          </div>
+          <nav class="footer-navigation" aria-label="Footer navigation">
+            <h2>Explore</h2>
+            <a href="/rkccleaners/previews/pr-30/services/">Services</a>
+            <a href="/rkccleaners/previews/pr-30/testimonials/">Testimonials</a>
+            <a href="/rkccleaners/previews/pr-30/about-us/">About us</a>
+          </nav>
+          <div class="footer-contact">
+            <p>Commercial laundry and linen care for Chicago-area businesses.</p>
+            <a class="button chrome-contact" href="/rkccleaners/previews/pr-30/contact/"
+              ><span class="contact-label">Contact us</span>
+              <span aria-hidden="true">↗</span></a
+            >
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <small>© RKC Cleaners</small>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
