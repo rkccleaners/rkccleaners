@@ -127,7 +127,28 @@
         </div>
       </section>
 
-      <section class="section" id="services" aria-labelledby="services-title">
+      <svg
+        width="0"
+        height="0"
+        aria-hidden="true"
+        class="service-preview-filter"
+      >
+        <defs>
+          <filter id="service-red-tone" color-interpolation-filters="sRGB">
+            <feColorMatrix type="saturate" values="0" />
+            <feComponentTransfer>
+              <feFuncR type="linear" slope="1" intercept="0" />
+              <feFuncG type="linear" slope="1" intercept="0" />
+              <feFuncB type="linear" slope="1" intercept="0" />
+            </feComponentTransfer>
+          </filter>
+        </defs>
+      </svg>
+      <section
+        class="section hover-service-previews"
+        id="services"
+        aria-labelledby="services-title"
+      >
         <h2 class="wrap" id="services-title">What we do</h2>
         <!-- include:services-list -->
       </section>
@@ -141,10 +162,9 @@
           <div class="interior-copy">
             <h2 id="quality-title">What sets us apart</h2>
             <p>
-              For over 20 years, our family-owned team has served hotels across
-              greater Chicago. We help hotel teams keep linens ready for the
-              next guest and handle dry cleaning and alterations when guests
-              need them.
+              We’re known for our exceptional service, and we understand that
+              every hotel is different. Talk to us about any special
+              accommodations your hotel needs—we’re here to help.
             </p>
           </div>
           <ul class="company-story-facts" aria-label="RKC Cleaners at a glance">
@@ -153,12 +173,31 @@
               ><span>Years serving greater Chicago hotels</span>
             </li>
             <li>
-              <strong>10–15</strong
-              ><span>Years with RKC for some team members</span>
-            </li>
-            <li>
               <strong>2</strong
               ><span>Core services: commercial laundry and guest valet</span>
+            </li>
+            <li><strong>24/7</strong><span>Service around the clock</span></li>
+          </ul>
+          <ul class="company-story-highlights" role="list">
+            <li>
+              <h3>Experienced team</h3>
+              <p>
+                Employees with 10+ years of expertise in laundry and garment
+                care.
+              </p>
+            </li>
+            <li>
+              <h3>Quick communication</h3>
+              <p>
+                Responsive communication to keep your hotel’s laundry needs on
+                track.
+              </p>
+            </li>
+            <li>
+              <h3>State-of-the-art engineering</h3>
+              <p>
+                Modern laundry equipment built for efficient, consistent care.
+              </p>
             </li>
           </ul>
         </div>
