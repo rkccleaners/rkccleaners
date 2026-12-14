@@ -1,3 +1,4 @@
+import { initServicePreviews } from './service-previews.js';
 import { initOpeningScreen } from './opening-screen.js';
 import { navVideoSpeed } from './video-speed.js';
 import { initNavPageTransition } from './nav-page-transition.js';
@@ -228,7 +229,10 @@ function playBufferedLoop(video, rate, fadeDuration = 450) {
 }
 
 const desktopHeader = matchMedia('(width > 760px)');
-const loopVideos = document.querySelectorAll('main video[loop]');
+initServicePreviews(document.querySelector('.hover-service-previews'));
+const loopVideos = [...document.querySelectorAll('main video[loop]')].filter(
+  (video) => !video.closest('.hover-service-previews'),
+);
 if (loopVideos.length) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const stopLoops = new Map();
