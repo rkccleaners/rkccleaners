@@ -59,9 +59,9 @@
     <script type="module" crossorigin src="/rkccleaners/assets/gsap-CvDoa17S.js"></script>
     <script type="module" crossorigin src="/rkccleaners/assets/linen-scene-DkPDeyvy.js"></script>
     <script type="module" crossorigin src="/rkccleaners/assets/header-menu-C_ZMwGxn.js"></script>
-    <script type="module" crossorigin src="/rkccleaners/assets/main-_kBCeHob.js"></script>
+    <script type="module" crossorigin src="/rkccleaners/assets/main-RZ8oGTdu.js"></script>
     <script type="module" crossorigin src="/rkccleaners/assets/contact-BNwfQO3o.js"></script>
-    <link rel="stylesheet" crossorigin href="/rkccleaners/assets/style-zUf0Fa0U.css">
+    <link rel="stylesheet" crossorigin href="/rkccleaners/assets/style-CPPiZLR0.css">
   </head>
   <body class="bg-page font-body text-ink" id="top">
     <div class="opening-screen" aria-hidden="true"></div>
@@ -206,7 +206,28 @@
         </div>
       </section>
 
-      <section class="section" id="services" aria-labelledby="services-title">
+      <svg
+        width="0"
+        height="0"
+        aria-hidden="true"
+        class="service-preview-filter"
+      >
+        <defs>
+          <filter id="service-red-tone" color-interpolation-filters="sRGB">
+            <feColorMatrix type="saturate" values="0" />
+            <feComponentTransfer>
+              <feFuncR type="linear" slope="1" intercept="0" />
+              <feFuncG type="linear" slope="1" intercept="0" />
+              <feFuncB type="linear" slope="1" intercept="0" />
+            </feComponentTransfer>
+          </filter>
+        </defs>
+      </svg>
+      <section
+        class="section hover-service-previews"
+        id="services"
+        aria-labelledby="services-title"
+      >
         <h2 class="wrap" id="services-title">What we do</h2>
         <div class="wrap service-list">
           <article class="service" id="commercial-laundry" tabindex="-1">
@@ -223,6 +244,8 @@
                 playsinline
                 preload="none"
                 poster="/rkccleaners/media/site-videos/linens.jpg"
+                data-first-frame="/rkccleaners/media/site-videos/linens-first-frame.jpg"
+                data-preview-start="5.33366738013699"
               >
                 <source src="/rkccleaners/media/site-videos/linens.mp4" type="video/mp4" />
               </video>
@@ -235,7 +258,8 @@
               </p>
               <ul role="list">
                 <li>
-                  <strong>Guest rooms:</strong> Sheets, pillowcases, and bath towels
+                  <strong>Guest rooms:</strong> Sheets, pillowcases, comforters, and
+                  bath towels
                 </li>
                 <li><strong>Spa:</strong> Spa towels and robes</li>
                 <li>
@@ -258,6 +282,8 @@
                 playsinline
                 preload="none"
                 poster="/rkccleaners/media/site-videos/dry-clean.jpg"
+                data-first-frame="/rkccleaners/media/site-videos/dry-clean-first-frame.jpg"
+                data-preview-start="4.4674201598887"
               >
                 <source src="/rkccleaners/media/site-videos/dry-clean.mp4" type="video/mp4" />
               </video>
@@ -289,10 +315,9 @@
           <div class="interior-copy">
             <h2 id="quality-title">What sets us apart</h2>
             <p>
-              For over 20 years, our family-owned team has served hotels across
-              greater Chicago. We help hotel teams keep linens ready for the
-              next guest and handle dry cleaning and alterations when guests
-              need them.
+              We’re known for our exceptional service, and we understand that
+              every hotel is different. Talk to us about any special
+              accommodations your hotel needs—we’re here to help.
             </p>
           </div>
           <ul class="company-story-facts" aria-label="RKC Cleaners at a glance">
@@ -301,12 +326,31 @@
               ><span>Years serving greater Chicago hotels</span>
             </li>
             <li>
-              <strong>10–15</strong
-              ><span>Years with RKC for some team members</span>
-            </li>
-            <li>
               <strong>2</strong
               ><span>Core services: commercial laundry and guest valet</span>
+            </li>
+            <li><strong>24/7</strong><span>Service around the clock</span></li>
+          </ul>
+          <ul class="company-story-highlights" role="list">
+            <li>
+              <h3>Experienced team</h3>
+              <p>
+                Employees with 10+ years of expertise in laundry and garment
+                care.
+              </p>
+            </li>
+            <li>
+              <h3>Quick communication</h3>
+              <p>
+                Responsive communication to keep your hotel’s laundry needs on
+                track.
+              </p>
+            </li>
+            <li>
+              <h3>State-of-the-art engineering</h3>
+              <p>
+                Modern laundry equipment built for efficient, consistent care.
+              </p>
             </li>
           </ul>
         </div>
@@ -324,21 +368,21 @@
               “Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi feugiat
               magna eu nisi tristique.”
             </blockquote>
-            <figcaption>Sample testimonial</figcaption>
+            <figcaption>John Doe</figcaption>
           </figure>
           <figure>
             <blockquote>
               “Pellentesque habitant morbi tristique senectus et netus et malesuada
               fames ac turpis egestas.”
             </blockquote>
-            <figcaption>Sample testimonial</figcaption>
+            <figcaption>John Doe</figcaption>
           </figure>
           <figure>
             <blockquote>
               “Nullam ultrices erat non lacus imperdiet, ut condimentum nibh tincidunt.
               Aenean euismod.”
             </blockquote>
-            <figcaption>Sample testimonial</figcaption>
+            <figcaption>John Doe</figcaption>
           </figure>
         </div>
       </section>
@@ -375,6 +419,7 @@
             </p>
             <ul class="contact-details mt-5 space-y-2 text-muted">
               <li>
+                Call us for urgent services:
                 <a class="text-accent underline underline-offset-4" href="tel:+18475938888"
                   >847-593-8888</a
                 >
@@ -382,11 +427,11 @@
               <li>
                 <a
                   class="text-accent underline underline-offset-4"
-                  href="mailto:rkccleaners@gmail.com"
-                  >rkccleaners@gmail.com</a
+                  href="mailto:customerservice@rkccleaners.com"
+                  >customerservice@rkccleaners.com</a
                 >
               </li>
-              <li>Monday–Saturday, 8 a.m.–5 p.m.</li>
+              <li>Office availability: Monday–Saturday, 8 a.m.–5 p.m.</li>
             </ul>
           </div>
           <!-- Web3Forms access keys are public by design; restrict allowed domains in the Web3Forms dashboard. -->
