@@ -1,3 +1,5 @@
+import { startServiceVideoLoop } from './service-video-loop.js';
+
 export function initServicePreviews(section) {
   if (!section) return;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -32,6 +34,7 @@ export function initServicePreviews(section) {
         },
         { once: true },
       );
+    let stopLoop;
     const preview = { stop };
     previews.push(preview);
 
@@ -46,6 +49,8 @@ export function initServicePreviews(section) {
     }
     function stop() {
       if (active === preview) active = undefined;
+      stopLoop?.();
+      stopLoop = undefined;
       video.pause();
       setState(false);
       if (video.readyState >= 1) video.currentTime = startTime;
@@ -59,7 +64,9 @@ export function initServicePreviews(section) {
       video
         .play()
         .then(() => {
-          if (active === preview) media.classList.add('is-playing');
+          if (active !== preview) return;
+          media.classList.add('is-playing');
+          stopLoop = startServiceVideoLoop(video);
         })
         .catch(stop);
     }

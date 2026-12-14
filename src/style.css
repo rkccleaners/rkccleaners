@@ -1713,6 +1713,8 @@ body:has(.video-page-band) .site-header.is-over-hero::before {
 
 #services.hover-service-previews {
   padding-block: 0;
+  /* The moving heading and description must not become scroll anchors. */
+  overflow-anchor: none;
 }
 
 #services.hover-service-previews > h2 {
