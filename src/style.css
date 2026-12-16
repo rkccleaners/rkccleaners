@@ -167,7 +167,6 @@ textarea {
 
 .hero-intro {
   position: relative;
-  isolation: isolate;
   display: grid;
   overflow: clip;
 }
@@ -254,9 +253,8 @@ textarea {
 @media (width > 760px) {
   .hero-grid {
     position: relative;
-    z-index: 1;
+    z-index: 3;
     display: grid;
-    grid-template-columns: max(20rem, 35%);
     margin-block-end: calc(var(--hero-fade-height) - 3rem);
   }
 
@@ -268,6 +266,7 @@ textarea {
 
   .hero-text {
     align-self: center;
+    width: max(20rem, 35%);
   }
 }
 
@@ -371,30 +370,37 @@ h3 {
 
 .hero-ribbon {
   display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: 0.25rem clamp(0.75rem, 1.5vw, 1.5rem);
-  max-width: 26rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   margin-block-start: clamp(2rem, 5vh, 4rem);
-  padding-block-start: 1.25rem;
-  border-block-start: 1px solid var(--color-line);
+  padding: clamp(1.25rem, 2vw, 2.25rem) 1.5%;
+  border-radius: var(--radius-panel);
+  background: var(--color-quiet-warm);
   color: var(--color-navy);
-  line-height: 1.4;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  line-height: 1.35;
+  text-align: center;
   text-wrap: balance;
   translate: var(--hero-details-x, 0px) var(--hero-details-y, 0px);
 }
 
-.hero-ribbon li:first-child {
-  grid-row: span 2;
-  padding-inline-end: clamp(0.75rem, 1.5vw, 1.5rem);
-  border-inline-end: 1px solid var(--color-line);
+.hero-ribbon li {
+  display: grid;
+  grid-template-rows: calc(var(--type-stat) * 1.12) auto;
+  justify-items: center;
+  align-content: start;
+  gap: 0.625rem;
 }
 
-.hero-ribbon-years {
-  display: block;
+.hero-ribbon svg {
+  align-self: center;
+  width: var(--type-stat);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
 }
 
-.hero-ribbon-years,
+.hero-ribbon strong,
 .company-story-facts strong {
   font-size: var(--type-stat);
   font-weight: 500;
@@ -995,6 +1001,7 @@ form button {
     order: 2;
     margin-inline: var(--page-inset);
     margin-block-end: var(--hero-fade-height);
+    font-size: clamp(0.875rem, 3.5vw, 1rem);
   }
 }
 

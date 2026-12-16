@@ -39,7 +39,7 @@ Use role variables and their Tailwind classes instead of repeating hex values. T
 | Body             | `--type-body`    | 16px    | Plus Jakarta Sans regular  |
 | Statistics       | `--type-stat`    | 40–48px | Plus Jakarta Sans medium   |
 
-Use italic Lora for emotional statements, including customer quotes and the trust statement on the Services page. Keep the hero business details in Plus Jakarta Sans with a thin divider beside the years in business.
+Use italic Lora for emotional statements, including customer quotes and the trust statement on the Services page. Use Plus Jakarta Sans for the hero business details.
 
 ### Layout
 
@@ -51,9 +51,9 @@ Standard section padding is fluid, `clamp(4rem, 8vw, 7rem)`. Use existing compon
 
 ### Hero
 
-A red logo, large blue Lora title, supporting copy, and three business details occupy the left side. Looping, muted video fills the right. Stationary linen responds locally to the cursor; it does not travel on a clothesline. The asymmetric curved glass separator and white fade soften the join. The hero headline, description, and business details appear immediately on page load.
+A red logo, large blue Lora title, supporting copy, and contact button occupy the left side. Looping, muted video fills the right. Stationary linen responds locally to the cursor; it does not travel on a clothesline. The asymmetric curved glass separator and white fade soften the join. The hero headline, description, and business details appear immediately on page load.
 
-Place the Contact us button below the description. Group the three business details at the bottom left of the hero, separated from the main copy by a thin rule.
+Place the Contact us button below the description. A warm white panel spans the bottom of the hero. Center the years in business, family ownership, and service availability in three equal columns with a two-person icon above the middle label.
 
 ### Navigation
 
