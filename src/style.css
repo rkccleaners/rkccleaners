@@ -694,10 +694,27 @@ h3 {
   color: var(--color-page);
 }
 
+.company-story-family {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--panel-gap);
+  padding-bottom: var(--panel-gap);
+  border-bottom: 1px solid rgb(255 255 255 / 25%);
+}
+
+.company-story-family h3 {
+  color: var(--color-panel-accent);
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: var(--type-heading);
+}
+
 .company-story-statement {
+  margin-top: 0.5rem;
   font-family: var(--font-heading);
   font-style: italic;
-  font-size: clamp(1.5rem, 2.25vw, 2rem);
+  font-size: clamp(1.25rem, 1.75vw, 1.625rem);
   line-height: 1.25;
 }
 
@@ -746,6 +763,7 @@ h3 {
 }
 
 @media (width <= 760px) {
+  .company-story-family,
   .company-story-highlights {
     grid-template-columns: 1fr;
   }
