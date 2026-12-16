@@ -9,7 +9,8 @@ export function initServicePreviews(section) {
     const media = article.querySelector('.service-media');
     const video = media.querySelector('video');
     video.loop = true;
-    video.playbackRate = 0.95;
+    video.defaultPlaybackRate = 0.95 * 0.85;
+    video.playbackRate = video.defaultPlaybackRate;
     const poster = new Image();
     poster.className = 'service-preview-still';
     poster.src = video.dataset.firstFrame;
@@ -26,6 +27,16 @@ export function initServicePreviews(section) {
     control.textContent = heading.textContent;
     control.setAttribute('aria-controls', copy.id);
     heading.replaceChildren(control);
+
+    const link = document.createElement('a');
+    link.className = 'button chrome-contact';
+    link.href = `${import.meta.env.BASE_URL}services/#${article.id}`;
+    link.setAttribute('aria-label', `Learn more about ${control.textContent}`);
+    link.innerHTML = `
+      <span class="contact-label">Learn more</span>
+      <span aria-hidden="true">↗</span>
+    `;
+    copy.append(link);
 
     const startTime = Number(video.dataset.previewStart || 0);
     if (video.readyState >= 1) video.currentTime = startTime;
@@ -100,7 +111,9 @@ export function initServicePreviews(section) {
       if (!article.contains(event.relatedTarget)) close();
     });
     article.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') close();
+      if (event.key !== 'Escape') return;
+      if (event.target === link) control.focus({ preventScroll: true });
+      close();
     });
   }
   reducedMotion.addEventListener('change', () => active?.close());

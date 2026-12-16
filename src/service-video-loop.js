@@ -7,7 +7,7 @@ export function startServiceVideoLoop(video) {
   buffer.setAttribute('aria-hidden', 'true');
   buffer.muted = true;
   buffer.preload = 'auto';
-  buffer.playbackRate = video.playbackRate;
+  buffer.defaultPlaybackRate = video.playbackRate;
   video.after(buffer);
   buffer.load();
 

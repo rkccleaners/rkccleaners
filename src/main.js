@@ -360,6 +360,8 @@ if (contactSection) {
   });
 }
 
-initBentoLights('.image-placeholder');
+initBentoLights(
+  '.image-placeholder, .company-story-highlights, .hover-service-previews .service',
+);
 
 initScrollReveals();

@@ -17,9 +17,10 @@
   --radius-panel: 1rem;
   --radius-media-curve: 0;
   --type-display: clamp(3.5rem, 4.5vw, 4rem);
+  --type-hero: 58px;
   --type-heading: clamp(2.25rem, 3.5vw, 2.75rem);
   --type-service: clamp(1.5rem, 2vw, 1.75rem);
-  --type-stat: clamp(1.625rem, 2.2vw, 2rem);
+  --type-stat: clamp(1.3125rem, 1.7vw, 1.5rem);
   --type-body: 16px;
   --tracking-serif: 0em;
 }

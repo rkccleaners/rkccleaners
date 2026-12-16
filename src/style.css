@@ -321,6 +321,7 @@ h3 {
 }
 
 .hero-copy h1 {
+  font-size: var(--type-hero);
   color: var(--color-highlight);
   translate: var(--hero-title-x, 0px) var(--hero-title-y, 0px);
 }
@@ -370,16 +371,12 @@ h3 {
 
 .hero-ribbon {
   display: grid;
-  grid-template-columns: 1.2fr 1fr 0.8fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   max-width: 26rem;
-  margin-block-start: clamp(2rem, 5vh, 4rem);
-  padding: 1rem 0.5rem;
-  border-radius: var(--radius-panel);
-  background: var(--color-quiet-warm);
-  box-shadow: 0 0.5rem 1.5rem
-    color-mix(in srgb, var(--color-navy) 9%, transparent);
+  margin-block-start: clamp(1rem, 2.5vh, 2rem);
+  padding: 1.375rem clamp(0.625rem, 1.3vw, 1.25rem);
   color: var(--color-navy);
-  font-size: clamp(0.8125rem, 1vw, 0.875rem);
+  font-size: clamp(0.75rem, 1vw, 0.8125rem);
   line-height: 1.35;
   text-align: center;
   text-wrap: balance;
@@ -388,25 +385,25 @@ h3 {
 
 .hero-ribbon li {
   display: grid;
-  grid-template-rows: calc(var(--type-stat) * 1.12) auto;
+  grid-template-rows: var(--type-stat) auto;
   justify-items: center;
   align-content: start;
   gap: 0.375rem;
 }
 
 .hero-ribbon svg {
-  align-self: center;
   width: var(--type-stat);
+  height: var(--type-stat);
   fill: none;
   stroke: currentColor;
-  stroke-width: 2.5;
+  stroke-width: 1.6;
   stroke-linecap: round;
 }
 
 .hero-ribbon strong {
   font-size: var(--type-stat);
   font-weight: 500;
-  line-height: 1.12;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 
@@ -678,15 +675,33 @@ h3 {
 .company-story {
   display: grid;
   gap: clamp(2rem, 3vw, 3rem);
-  padding-bottom: 0;
+  margin-block-start: clamp(3rem, 6vw, 5rem);
+  padding-inline: var(--page-inset);
+  background: var(--color-quiet-warm);
 }
 
 .company-story-family h3 {
+  color: color-mix(in srgb, var(--color-highlight) 97%, black);
   font-family: var(--font-heading);
   font-style: italic;
   font-size: clamp(1.75rem, 2.5vw, 2.25rem);
   font-weight: 400;
-  line-height: 1.2;
+  line-height: 1.15;
+}
+
+.company-story-family h3 span {
+  display: block;
+  margin-top: 0.25em;
+}
+
+.company-story-family p {
+  margin-top: 0.75rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.company-story-family h3 + p {
+  margin-top: 1.5rem;
 }
 
 .company-story-family img {
@@ -701,8 +716,7 @@ h3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1.5rem, 3vw, 3rem);
   padding: clamp(2rem, 3vw, 3rem) clamp(1.25rem, 3vw, 3rem);
-  border-radius: var(--radius-panel);
-  background: var(--color-quiet-warm);
+  background: var(--color-page);
   color: var(--color-navy);
   text-align: center;
   text-wrap: balance;
@@ -1003,6 +1017,12 @@ form button {
 }
 
 @media (width < 22rem) {
+  .hero-ribbon {
+    margin-inline: 0.5rem;
+    padding-inline: 0;
+    letter-spacing: -0.015em;
+  }
+
   .video-page-band h1 {
     font-size: 3rem;
   }
@@ -1473,17 +1493,17 @@ body:has(.video-page-band) .site-header.is-over-hero::before {
   color: white;
 }
 
-#services.hover-service-previews .service::after {
+#services.hover-service-previews .service-media::after {
   position: absolute;
-  z-index: -1;
+  z-index: 2;
   inset: 0;
-  background-image: linear-gradient(to top, rgb(0 0 0 / 80%), transparent 75%);
+  background: linear-gradient(to top, rgb(0 0 0 / 75%), transparent 70%);
   pointer-events: none;
   content: '';
 }
 
-#services.hover-service-previews .is-active::after {
-  background-color: rgb(0 0 0 / 42%);
+#services.hover-service-previews .is-active {
+  text-shadow: 0 1px 4px rgb(0 0 0 / 80%);
 }
 
 #services.hover-service-previews .service-media {
@@ -1502,19 +1522,37 @@ body:has(.video-page-band) .site-header.is-over-hero::before {
 
 #services.hover-service-previews .service-copy {
   pointer-events: none;
-  max-width: 52ch;
+  width: 100%;
+  max-width: none;
   max-height: 0;
   margin-top: 0;
   opacity: 0;
-  overflow: hidden;
+  overflow: clip;
+  overflow-clip-margin: 0.5rem;
   transition:
     max-height 350ms ease,
     opacity 250ms ease,
     margin-top 350ms ease;
 }
 
+.hover-service-previews .service-copy :is(p, ul) {
+  max-width: 52ch;
+}
+
+.hover-service-previews .service-copy .button {
+  display: flex;
+  width: fit-content;
+  margin: 1.25rem 0 0 auto;
+  text-shadow: none;
+  outline-color: white;
+}
+
+.hover-service-previews .is-active .button {
+  pointer-events: auto;
+}
+
 #services.hover-service-previews .is-active .service-copy {
-  max-height: 32rem;
+  max-height: 40rem;
   margin-top: 1rem;
   opacity: 1;
 }

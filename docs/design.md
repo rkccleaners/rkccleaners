@@ -33,11 +33,11 @@ Use role variables and their Tailwind classes instead of repeating hex values. T
 
 | Role             | Token            | Size    | Typeface                   |
 | ---------------- | ---------------- | ------- | -------------------------- |
-| Hero headline    | `--type-display` | 56–64px | Lora italic                |
+| Hero headline    | `--type-hero`    | 58px    | Lora italic                |
 | Section headings | `--type-heading` | 36–44px | Lora regular               |
 | Service names    | `--type-service` | 24–28px | Plus Jakarta Sans semibold |
 | Body             | `--type-body`    | 16px    | Plus Jakarta Sans regular  |
-| Statistics       | `--type-stat`    | 26–32px | Plus Jakarta Sans medium   |
+| Statistics       | `--type-stat`    | 21–24px | Plus Jakarta Sans medium   |
 
 Use italic Lora for emotional statements, including customer quotes and the trust statement on the Services page. Use Plus Jakarta Sans for the hero business details.
 
@@ -53,7 +53,7 @@ Standard section padding is fluid, `clamp(4rem, 8vw, 7rem)`. Use existing compon
 
 A red logo, large blue Lora title, supporting copy, and contact button occupy the left side. Looping, muted video fills the right. Stationary linen responds locally to the cursor; it does not travel on a clothesline. The asymmetric curved glass separator and white fade soften the join. The hero headline, description, and business details appear immediately on page load.
 
-Place the Contact us button below the description. Keep the compact warm white panel at the bottom left, aligned with the hero copy and clear of the video. Center the three details in their columns with a two-person icon above the middle label.
+Place the Contact us button below the description. Align the business details with the hero copy at the bottom left, directly on the hero background. Use three equal columns with the numbers and two-person icon centered on the same row above their labels.
 
 ### Navigation
 
@@ -103,7 +103,7 @@ Use three levels of curvature, with straight text columns and generous margins.
 
 | Style       | Role                     | Current implementation                                                     |
 | ----------- | ------------------------ | -------------------------------------------------------------------------- |
-| Sweep       | Quiet section transition | Shallow asymmetric warm-white sweep into What sets us apart; no glass      |
+| Sweep       | Quiet section transition | Shallow asymmetric warm-white sweep on interior pages                      |
 | Soft corner | Repeated media detail    | One curved top-right corner on service videos using `--radius-media-curve` |
 | Arch        | Signature composition    | Hero and footer custom paths with glass                                    |
 
@@ -145,7 +145,7 @@ Run `npm run format:check` and `npm run build` after changes. Follow [testing an
 
 Services uses a Sweep behind its trust section and an Arch around the prominent contact invitation. About us uses Soft corners on its team and washing videos and a Sweep into expert cleaning. Testimonials uses a quiet Sweep behind the reviews. Interior footers use a Soft corner; Contact and Thank you retain simple content layouts. These applications are desktop-only. Avoid adding another Arch inside a section that already has a strong media silhouette.
 
-Highlight accent: `--color-highlight: #229dce` is used for the hero headline and statistics. Keep the existing blue for navigation and primary actions.
+Use `--color-highlight` (`#229dce`) for the hero headline and `--color-navy` for the business details. Keep the existing blue for navigation and primary actions.
 
 ## Selected palette
 

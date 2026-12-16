@@ -37,40 +37,62 @@
   background: var(--color-surface);
 }
 
-.image-placeholder::after {
+:is(.company-story-highlights, .service.prism-card) {
+  position: relative;
+  --rim-light: var(--color-highlight);
+  --rim-tint: color-mix(in srgb, var(--color-highlight) 52%, transparent);
+  --rim-fade: 420ms ease-out;
+}
+
+.prism-card::after,
+:is(.company-story-highlights, .service.prism-card)::before {
   content: '';
-  display: block;
   position: absolute;
   inset: 0;
   z-index: 2;
-  padding: 2px;
-  border: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: radial-gradient(
+  opacity: 0;
+  transition: opacity var(--rim-fade, 700ms ease);
+  --rim-gradient: radial-gradient(
     circle var(--rim-radius, 240px) at var(--rim-x, 50%) var(--rim-y, 50%),
-    var(--color-prism-yellow),
-    var(--color-prism-blue) 52%,
+    var(--rim-light, var(--color-prism-yellow)),
+    var(--rim-tint, var(--color-prism-blue)) 52%,
     transparent 100%
   );
+}
+
+.prism-card::after {
+  padding: 2px;
+  background: var(--rim-gradient);
   mask:
     linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
   mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 700ms ease;
+}
+
+:is(.company-story-highlights, .service.prism-card)::before {
+  box-shadow: inset 0 0 14px
+    color-mix(in srgb, var(--color-highlight) 26%, transparent);
+  mask: var(--rim-gradient);
 }
 
 .image-placeholder.is-prism-lit::after {
   opacity: var(--rim-strength, 0);
 }
 
+:is(.company-story-highlights, .service.prism-card).is-prism-lit:hover::after,
+:is(.company-story-highlights, .service.prism-card).is-prism-lit:hover::before {
+  opacity: var(--rim-strength, 0);
+  transition-duration: 160ms;
+}
+
 @media (prefers-reduced-motion: reduce) and (hover: hover) {
-  .image-placeholder:hover::after {
+  .prism-card:hover::after {
     background: linear-gradient(
       125deg,
-      var(--color-prism-blue),
-      var(--color-prism-yellow)
+      var(--rim-tint, var(--color-prism-blue)),
+      var(--rim-light, var(--color-prism-yellow))
     );
     opacity: 1;
   }
@@ -78,7 +100,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .image-placeholder:has(> video),
-  .image-placeholder::after {
+  :is(.company-story-highlights, .service.prism-card)::before,
+  .prism-card::after {
     transition: none;
   }
 }
