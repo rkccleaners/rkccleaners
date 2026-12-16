@@ -69,29 +69,18 @@
         </div>
       </section>
 
-      <svg
-        width="0"
-        height="0"
-        aria-hidden="true"
-        class="service-preview-filter"
-      >
-        <defs>
-          <filter id="service-red-tone" color-interpolation-filters="sRGB">
-            <feColorMatrix type="saturate" values="0" />
-            <feComponentTransfer>
-              <feFuncR type="linear" slope="1" intercept="0" />
-              <feFuncG type="linear" slope="1" intercept="0" />
-              <feFuncB type="linear" slope="1" intercept="0" />
-            </feComponentTransfer>
-          </filter>
-        </defs>
-      </svg>
       <section
         class="section hover-service-previews"
         id="services"
         aria-labelledby="services-title"
       >
-        <h2 class="wrap" id="services-title">What we do</h2>
+        <header class="wrap services-intro">
+          <h2 id="services-title">What we do</h2>
+          <p class="text-muted">
+            We clean linens and towels for your hotel. Our guest valet service
+            handles dry cleaning and alterations for your guests.
+          </p>
+        </header>
         <!-- include:services-list -->
       </section>
 
@@ -102,6 +91,13 @@
       >
         <h2 id="quality-title">What sets us apart</h2>
         <div class="detail-grid company-story-family">
+          <img
+            src="/media/site-videos/team.jpg"
+            alt="An RKC team member sorting white linens at the laundry"
+            width="960"
+            height="540"
+            loading="lazy"
+          />
           <div class="interior-copy">
             <h3>Family-owned.<br />Built on lasting relationships.</h3>
             <p>
@@ -115,13 +111,6 @@
               laundry, we set them aside and return them.
             </p>
           </div>
-          <img
-            src="/media/site-videos/team.jpg"
-            alt="An RKC team member sorting white linens at the laundry"
-            width="960"
-            height="540"
-            loading="lazy"
-          />
         </div>
         <ul class="company-story-highlights" role="list">
           <li>
@@ -154,7 +143,7 @@
               />
             </svg>
             <h3>24/7 service</h3>
-            <p>Real people to talk to when your needs change.</p>
+            <p>We value every customer relationship and are here to help</p>
           </li>
         </ul>
       </section>

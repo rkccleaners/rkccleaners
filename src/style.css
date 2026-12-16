@@ -1184,10 +1184,6 @@ form button {
 }
 
 @media (width > 900px) {
-  #services > .wrap > h2 {
-    max-width: 20ch;
-  }
-
   #services .service-list {
     margin-block-start: 3rem;
   }
@@ -1389,11 +1385,6 @@ body:has(.video-page-band) .site-header.is-over-hero::before {
   transition: none;
 }
 
-.service-preview-filter {
-  position: absolute;
-  pointer-events: none;
-}
-
 .hover-service-previews .service-preview-still {
   position: absolute;
   z-index: 1;
@@ -1402,10 +1393,13 @@ body:has(.video-page-band) .site-header.is-over-hero::before {
   height: 100%;
   object-fit: cover;
   object-position: center 32%;
-  filter: url('#service-red-tone')
-    brightness(var(--service-still-brightness, 1));
+  filter: grayscale(70%);
   opacity: 1;
   pointer-events: none;
+}
+
+.hover-service-previews .is-active .service-preview-still {
+  filter: none;
 }
 
 .hover-service-previews .is-playing .service-preview-still {
@@ -1413,26 +1407,39 @@ body:has(.video-page-band) .site-header.is-over-hero::before {
 }
 
 .service-preview-control {
-  position: absolute;
-  z-index: 2;
-  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   width: 100%;
-  height: 100%;
-  border: 0;
-  padding: 0;
-  background: transparent;
+  text-align: left;
   cursor: pointer;
 }
 
-.service-preview-control:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 4px;
+/* Extend the disclosure over the panel, below the separate service link. */
+.service-preview-control::before {
+  position: absolute;
+  inset: 0;
+  content: '';
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hover-service-previews .service-preview-still {
-    transition: none;
-  }
+.service-preview-control::after {
+  content: '';
+  flex: 0 0 1.125rem;
+  height: 1.125rem;
+  background:
+    linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+    linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
+}
+
+.service-preview-control[aria-expanded='true']::after {
+  background-size:
+    100% 2px,
+    0 0;
+}
+
+.service-preview-control:focus-visible {
+  outline-color: white;
 }
 
 #services.hover-service-previews {
@@ -1441,8 +1448,29 @@ body:has(.video-page-band) .site-header.is-over-hero::before {
   overflow-anchor: none;
 }
 
-#services.hover-service-previews > h2 {
+.services-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   padding-block: 2rem;
+}
+
+.services-intro p {
+  width: min(55%, 56ch);
+  text-wrap: pretty;
+}
+
+@media (width <= 760px) {
+  .services-intro {
+    display: grid;
+    gap: 0.75rem;
+    padding-block: 1.25rem;
+  }
+
+  .services-intro p {
+    width: auto;
+  }
 }
 
 #services.hover-service-previews .service-list {
@@ -1504,17 +1532,13 @@ body:has(.video-page-band) .site-header.is-over-hero::before {
   aspect-ratio: auto;
 }
 
-#services.hover-service-previews .service-heading,
-#services.hover-service-previews .service-copy {
-  pointer-events: none;
-}
-
 #services.hover-service-previews h3,
 #services.hover-service-previews .service-copy {
   color: white;
 }
 
 #services.hover-service-previews .service-copy {
+  pointer-events: none;
   max-width: 52ch;
   max-height: 0;
   margin-top: 0;
@@ -1530,12 +1554,6 @@ body:has(.video-page-band) .site-header.is-over-hero::before {
   max-height: 32rem;
   margin-top: 1rem;
   opacity: 1;
-}
-
-#services.hover-service-previews
-  .service:has(.service-preview-control:focus-visible) {
-  outline: 3px solid var(--color-focus);
-  outline-offset: -3px;
 }
 
 @media (width > 760px) {

@@ -4,7 +4,6 @@ export function initServicePreviews(section) {
   if (!section) return;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let active;
-  const previews = [];
 
   for (const article of section.querySelectorAll('.service')) {
     const media = article.querySelector('.service-media');
@@ -18,12 +17,16 @@ export function initServicePreviews(section) {
     poster.alt = '';
     poster.setAttribute('aria-hidden', 'true');
     media.append(poster);
+    const heading = article.querySelector('h3');
+    const copy = article.querySelector('.service-copy');
+    copy.id = `${article.id}-description`;
     const control = document.createElement('button');
     control.type = 'button';
     control.className = 'service-preview-control';
-    control.setAttribute('aria-describedby', `${article.id}-description`);
-    article.querySelector('.service-copy').id = `${article.id}-description`;
-    media.append(control);
+    control.textContent = heading.textContent;
+    control.setAttribute('aria-controls', copy.id);
+    heading.replaceChildren(control);
+
     const startTime = Number(video.dataset.previewStart || 0);
     if (video.readyState >= 1) video.currentTime = startTime;
     else
@@ -34,62 +37,72 @@ export function initServicePreviews(section) {
         },
         { once: true },
       );
-    let stopLoop;
-    const preview = { stop };
-    previews.push(preview);
 
-    function setState(playing) {
-      article.classList.toggle('is-active', playing);
-      media.classList.toggle('is-playing', playing && video.readyState >= 2);
-      control.setAttribute('aria-pressed', String(playing));
-      control.setAttribute(
-        'aria-label',
-        `${playing ? 'Pause' : 'Play'} preview: ${article.querySelector('h3').textContent.trim()}`,
-      );
+    let pinned = false;
+    let stopLoop;
+    const preview = { close };
+
+    function setExpanded(expanded) {
+      article.classList.toggle('is-active', expanded);
+      control.setAttribute('aria-expanded', String(expanded));
+      copy.inert = !expanded;
     }
-    function stop() {
-      if (active === preview) active = undefined;
+
+    function close() {
+      if (active !== preview) return;
+      active = undefined;
+      pinned = false;
+      setExpanded(false);
       stopLoop?.();
       stopLoop = undefined;
       video.pause();
-      setState(false);
+      media.classList.remove('is-playing');
       if (video.readyState >= 1) video.currentTime = startTime;
     }
-    function play(explicit = false) {
-      if (reducedMotion.matches && !explicit) return;
+
+    async function open() {
       if (active === preview) return;
-      active?.stop();
+      active?.close();
       active = preview;
-      setState(true);
-      video
-        .play()
-        .then(() => {
-          if (active !== preview) return;
-          media.classList.add('is-playing');
-          stopLoop = startServiceVideoLoop(video);
-        })
-        .catch(stop);
+      setExpanded(true);
+      if (reducedMotion.matches) return;
+      try {
+        await video.play();
+      } catch {
+        // Keep the details and full-color still visible if playback is blocked.
+        return;
+      }
+      if (active !== preview || stopLoop) return;
+      media.classList.add('is-playing');
+      stopLoop = startServiceVideoLoop(video);
     }
-    setState(false);
+
+    setExpanded(false);
     article.addEventListener('pointerenter', (event) => {
-      if (event.pointerType === 'mouse') play();
+      if (event.pointerType === 'mouse') open();
     });
     article.addEventListener('pointerleave', () => {
-      if (!control.matches(':focus-visible')) stop();
+      if (!pinned && !article.matches(':has(:focus-visible)')) close();
     });
     control.addEventListener('focus', () => {
-      if (control.matches(':focus-visible')) play();
+      if (control.matches(':focus-visible')) open();
     });
-    control.addEventListener('blur', stop);
-    control.addEventListener('click', () =>
-      active === preview ? stop() : play(true),
-    );
+    control.addEventListener('click', (event) => {
+      // The first pointer click keeps a hover preview open. Keyboard activation toggles it.
+      if (active === preview && (pinned || event.detail === 0)) {
+        close();
+      } else {
+        pinned = true;
+        open();
+      }
+    });
+    article.addEventListener('focusout', (event) => {
+      if (!article.contains(event.relatedTarget)) close();
+    });
     article.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') stop();
+      if (event.key === 'Escape') close();
     });
   }
-  reducedMotion.addEventListener('change', () => active?.stop());
-  window.addEventListener('pagehide', () =>
-    previews.forEach((preview) => preview.stop()),
-  );
+  reducedMotion.addEventListener('change', () => active?.close());
+  window.addEventListener('pagehide', () => active?.close());
 }
