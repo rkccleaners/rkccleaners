@@ -9,21 +9,21 @@ export function initDesignControls() {
       'Title',
       [
         ['Horizontal', 'titleX', 0],
-        ['Vertical', 'titleY', 48],
+        ['Vertical', 'titleY', 0],
       ],
     ],
     [
       'Description',
       [
         ['Horizontal', 'descriptionX', 0],
-        ['Vertical', 'descriptionY', 56],
+        ['Vertical', 'descriptionY', 0],
       ],
     ],
     [
-      'Wreath awards',
+      'Business details',
       [
-        ['Horizontal', 'awardX', 0],
-        ['Vertical', 'awardY', 170],
+        ['Horizontal', 'detailsX', 0],
+        ['Vertical', 'detailsY', 0],
       ],
     ],
   ];
@@ -38,8 +38,8 @@ export function initDesignControls() {
     titleY: '--hero-title-y',
     descriptionX: '--hero-description-x',
     descriptionY: '--hero-description-y',
-    awardX: '--hero-awards-x',
-    awardY: '--hero-awards-y',
+    detailsX: '--hero-details-x',
+    detailsY: '--hero-details-y',
   };
   for (const [name, controls] of groups) {
     const fieldset = document.createElement('fieldset');

@@ -65,14 +65,14 @@ export function initOpeningScreen(headline) {
   animation.fromTo(
     line.querySelectorAll('.opening-letter'),
     { opacity: 0 },
-    { opacity: 1, duration: 0.1, stagger: 0.022, ease: 'power1.out' },
-    0.08,
+    {
+      opacity: 1,
+      duration: 0.06,
+      stagger: { amount: 0.08 },
+      ease: 'power1.out',
+    },
   );
-  animation.to(
-    screen,
-    { opacity: 0, duration: 0.45, ease: 'power1.inOut' },
-    0.95,
-  );
+  animation.to(screen, { opacity: 0, duration: 0.1, ease: 'power1.out' }, 0.1);
   for (const event of ['keydown', 'wheel', 'pointerdown']) {
     window.addEventListener(event, dismiss, {
       once: true,

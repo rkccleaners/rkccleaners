@@ -31,19 +31,15 @@ Use role variables and their Tailwind classes instead of repeating hex values. T
 
 ### Typography
 
-Use three sizes, excluding the finalized SVG logo and third-party embedded controls.
+| Role             | Token            | Size    | Typeface                   |
+| ---------------- | ---------------- | ------- | -------------------------- |
+| Hero headline    | `--type-display` | 56–64px | Lora italic                |
+| Section headings | `--type-heading` | 36–44px | Lora regular               |
+| Service names    | `--type-service` | 24–28px | Plus Jakarta Sans semibold |
+| Body             | `--type-body`    | 16px    | Plus Jakarta Sans regular  |
+| Statistics       | `--type-stat`    | 40–48px | Plus Jakarta Sans medium   |
 
-| Role    | Token            | Size | Use                                                                                                            |
-| ------- | ---------------- | ---- | -------------------------------------------------------------------------------------------------------------- |
-| Display | `--type-display` | 58px | H1, hero and hover-preview titles; homepage What we do, What sets us apart, What customers say, and Contact us |
-| Heading | `--type-heading` | 29px | H2, H3, statistic values                                                                                       |
-| Body    | `--type-body`    | 16px | Copy, controls, navigation, quotes, captions, awards and copyright                                             |
-
-Display text is gray (`--color-muted`), with the hero word “Quality” in cyan blue (`--color-highlight`, `#229dce`). Heading-size text uses blue. Display text uses italic Lora at 400 weight, including the hero word “Quality”. Heading-size text uses upright Plus Jakarta Sans. Display-size section titles retain Lora. Lora is the serif family; Plus Jakarta Sans is the sans serif family. Letter spacing is zero for both. Body line height is 1.6; heading line height is 1.06. Use regular (400) for display text and copy, semibold (600) for heading-size text, controls, labels and emphasis. Keep semantic heading levels even where sizes match.
-
-The hero description uses the shared 16px Plus Jakarta Sans body style, weight 400 and line height 1.6.
-
-The current hero awards use 133% scale, a 170px downward offset, no horizontal offset, and 35px gaps. These are composition settings, not general typography sizes. Award labels are an explicit exception to the three-size scale: 12px with 1.2 line height. Resize the award containers and wreaths without scaling the text.
+Use italic Lora for emotional statements, including customer quotes and the trust statement on the Services page. Keep the hero business details in Plus Jakarta Sans with a thin divider beside the years in business.
 
 ### Layout
 
@@ -55,9 +51,9 @@ Standard section padding is fluid, `clamp(4rem, 8vw, 7rem)`. Use existing compon
 
 ### Hero
 
-A red logo, large blue Lora title, supporting copy, and wreath awards with body-font labels occupy the left side. Looping, muted video fills the right. Stationary linen responds locally to the cursor; it does not travel on a clothesline. The asymmetric curved glass separator and white fade soften the join. The hero appears immediately with no loading screen and scrolls with the document.
+A red logo, large blue Lora title, supporting copy, and three business details occupy the left side. Looping, muted video fills the right. Stationary linen responds locally to the cursor; it does not travel on a clothesline. The asymmetric curved glass separator and white fade soften the join. The desktop opening lasts 200ms. Reduced motion and links to page sections skip the opening.
 
-Use the title as the primary visual anchor. Do not add another eyebrow or hero CTA without a deliberate design decision. Reuse the wreath artwork; do not substitute unrelated icons.
+Use the title as the primary visual anchor. Do not add another eyebrow or hero CTA without a deliberate design decision.
 
 ### Navigation
 
@@ -149,9 +145,7 @@ Run `npm run format:check` and `npm run build` after changes. Follow [testing an
 
 Services uses a Sweep behind its trust section and an Arch around the prominent contact invitation. About us uses Soft corners on its team and washing videos and a Sweep into expert cleaning. Testimonials uses a quiet Sweep behind the reviews. Interior footers use a Soft corner; Contact and Thank you retain simple content layouts. These applications are desktop-only. Avoid adding another Arch inside a section that already has a strong media silhouette.
 
-Hero layout calibration: title offset (0px, 48px), description offset (0px, 56px), award offset (0px, 170px).
-
-Highlight accent: `--color-highlight: #229dce` is used for the hero word “Quality”. Keep the existing blue for navigation and primary actions.
+Highlight accent: `--color-highlight: #229dce` is used for the hero headline and statistics. Keep the existing blue for navigation and primary actions.
 
 ## Selected palette
 

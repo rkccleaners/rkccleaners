@@ -1,6 +1,8 @@
 @theme {
   --color-page: #ffffff;
   --color-navy: #154679;
+  --color-panel-dark: #0a1c30;
+  --color-panel-accent: #91bde3;
   --color-accent: #154679;
   --color-highlight: #229dce;
   --color-logo: #d10026;
@@ -16,8 +18,10 @@
   --radius-button: 999px;
   --radius-panel: 1rem;
   --radius-media-curve: 0;
-  --type-display: 58px;
-  --type-heading: 29px;
+  --type-display: clamp(3.5rem, 4.5vw, 4rem);
+  --type-heading: clamp(2.25rem, 3.5vw, 2.75rem);
+  --type-service: clamp(1.5rem, 2vw, 1.75rem);
+  --type-stat: clamp(2.5rem, 3.5vw, 3rem);
   --type-body: 16px;
   --tracking-serif: 0em;
 }
