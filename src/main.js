@@ -1,5 +1,4 @@
 import { initServicePreviews } from './service-previews.js';
-import { initOpeningScreen } from './opening-screen.js';
 import { navVideoSpeed } from './video-speed.js';
 import { initNavPageTransition } from './nav-page-transition.js';
 import { initBentoLights } from '../exploration/v2/src/bento-lights.js';
@@ -364,4 +363,3 @@ if (contactSection) {
 initBentoLights('.image-placeholder');
 
 initScrollReveals();
-if (hero) initOpeningScreen(hero.querySelector('#hero-title'));

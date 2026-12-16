@@ -1012,10 +1012,6 @@ form button {
     transition: opacity 650ms ease-out;
   }
 
-  .hero .reveal-fade {
-    transition-duration: 150ms;
-  }
-
   .reveal-fade:focus-within {
     opacity: 1;
     transition-duration: 0s;
@@ -1380,24 +1376,6 @@ body:has(.video-page-band) .site-header.is-over-hero::before {
   transition: none;
 }
 
-.opening-screen {
-  display: none;
-}
-
-.has-opening-screen .opening-screen {
-  position: fixed;
-  z-index: 1100;
-  inset: 0;
-  display: block;
-  overflow: hidden;
-  background: white;
-}
-
-.opening-line {
-  position: absolute;
-  margin: 0;
-}
-
 .service-preview-filter {
   position: absolute;
   pointer-events: none;
@@ -1495,22 +1473,9 @@ body:has(.video-page-band) .site-header.is-over-hero::before {
 }
 
 .service-cta {
-  display: inline-flex;
-  align-items: center;
   align-self: start;
-  gap: 0.75rem;
-  min-height: 2.75rem;
   margin-top: 1rem;
-  padding: 0.625rem 1.25rem;
-  border-radius: var(--radius-button);
-  background: white;
-  color: var(--color-accent);
-  font-weight: 600;
-}
-
-.service-cta:is(:hover, :focus-visible) {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+  text-align: center;
 }
 
 .service-cta:focus-visible {

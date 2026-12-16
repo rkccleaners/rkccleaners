@@ -8,27 +8,11 @@
       content="RKC Cleaners commercial laundry and guest valet website prototype."
     />
     <title>RKC Cleaners | Commercial Laundry Services</title>
-
-    <script>
-      if (
-        matchMedia(
-          '(width > 760px) and (hover: hover) and (prefers-reduced-motion: no-preference)',
-        ).matches &&
-        !location.hash
-      ) {
-        document.documentElement.classList.add('has-opening-screen');
-        setTimeout(
-          () => document.documentElement.classList.remove('has-opening-screen'),
-          450,
-        );
-      }
-    </script>
     <!-- include:head -->
     <script type="module" src="/src/contact.js"></script>
     <script src="https://web3forms.com/client/script.js" async defer></script>
   </head>
   <body class="bg-page font-body text-ink" id="top">
-    <div class="opening-screen" aria-hidden="true"></div>
     <!-- include:header -->
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
