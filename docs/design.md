@@ -53,7 +53,7 @@ Standard section padding is fluid, `clamp(4rem, 8vw, 7rem)`. Use existing compon
 
 A red logo, large blue Lora title, supporting copy, and three business details occupy the left side. Looping, muted video fills the right. Stationary linen responds locally to the cursor; it does not travel on a clothesline. The asymmetric curved glass separator and white fade soften the join. The hero headline, description, and business details appear immediately on page load.
 
-Use the title as the primary visual anchor. Do not add another eyebrow or hero CTA without a deliberate design decision.
+Place the Contact us button below the description. Group the three business details at the bottom left of the hero, separated from the main copy by a thin rule.
 
 ### Navigation
 
